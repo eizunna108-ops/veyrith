@@ -1,0 +1,44 @@
+{
+  "name": "@veyrith/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/main.js",
+    "dev": "tsc -p tsconfig.json && (tsc -p tsconfig.json --watch --preserveWatchOutput & node --watch dist/main.js)",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:dev": "prisma migrate dev",
+    "prisma:migrate:deploy": "prisma migrate deploy"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "@nestjs/platform-express": "^12.0.0",
+    "@nestjs/swagger": "^12.0.0",
+    "@veyrith/adapter-stellar": "workspace:*",
+    "@veyrith/chain-adapter": "workspace:*",
+    "@veyrith/reputation-engine": "workspace:*",
+    "@veyrith/shared": "workspace:*",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "@nestjs/throttler": "^6.7.1",
+    "@prisma/adapter-pg": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "argon2": "^0.45.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "pg": "^8.16.0",
+    "ulidx": "^2.4.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^12.0.0",
+    "@types/cookie-parser": "^1.4.7",
+    "@types/pg": "^8.20.0",
+    "@types/supertest": "^6.0.3",
+    "prisma": "^7.10.0",
+    "supertest": "^7.1.0"
+  }
+}

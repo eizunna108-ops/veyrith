@@ -1,0 +1,228 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum ProfileVisibility {
+  PUBLIC
+  PRIVATE
+}
+
+enum AuthMethodType {
+  EMAIL_PASSWORD
+}
+
+enum SessionTransport {
+  COOKIE
+  BEARER
+}
+
+enum UsernameClaimStatus {
+  ACTIVE
+  RESERVED_HISTORICAL
+}
+
+enum AuditOutcome {
+  SUCCESS
+  FAILURE
+  DENIED
+}
+
+enum SyncJobType {
+  GITHUB_SYNC
+  STELLAR_SYNC
+  REPUTATION_RECALC
+  PASSPORT_SNAPSHOT
+  CREDENTIAL_VERIFY
+  SOROBAN_ANCHOR
+}
+
+enum SyncJobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  RETRY_SCHEDULED
+  CANCELLED
+}
+
+model User {
+  id                      String                   @id @db.VarChar(30)
+  email                   String                   @db.VarChar(320)
+  emailNormalized         String                   @unique @map("email_normalized") @db.VarChar(320)
+  emailVerifiedAt         DateTime?                @map("email_verified_at") @db.Timestamptz(6)
+  status                  UserStatus               @default(ACTIVE)
+  deletedAt               DateTime?                @map("deleted_at") @db.Timestamptz(6)
+  createdAt               DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(6)
+  profile                 Profile?
+  authMethods             AuthMethod[]
+  sessions                Session[]
+  emailVerificationTokens EmailVerificationToken[]
+  passwordResetTokens     PasswordResetToken[]
+  usernameClaims          UsernameClaim[]
+  syncJobs                SyncJob[]
+  auditLogsActed          AuditLog[]               @relation("AuditActor")
+  auditLogsSubject        AuditLog[]               @relation("AuditSubject")
+
+  @@map("users")
+}
+
+model Profile {
+  id                 String            @id @default(uuid()) @db.Uuid
+  userId             String            @unique @map("user_id") @db.VarChar(30)
+  displayName        String?           @map("display_name") @db.VarChar(80)
+  avatarUrl          String?           @map("avatar_url") @db.VarChar(512)
+  headline           String?           @db.VarChar(160)
+  bio                String?           @db.VarChar(1000)
+  skills             String[]          @default([])
+  location           String?           @db.VarChar(120)
+  linksJson          Json              @default("{\"schemaVersion\":1,\"items\":[]}") @map("links_json") @db.JsonB
+  linksSchemaVersion Int               @default(1) @map("links_schema_version")
+  visibility         ProfileVisibility @default(PUBLIC)
+  createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user               User              @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@map("profiles")
+}
+
+model AuthMethod {
+  id                String         @id @default(uuid()) @db.Uuid
+  userId            String         @map("user_id") @db.VarChar(30)
+  type              AuthMethodType
+  passwordHash      String?        @map("password_hash") @db.Text
+  failedAttempts    Int            @default(0) @map("failed_attempts")
+  lockedUntil       DateTime?      @map("locked_until") @db.Timestamptz(6)
+  passwordUpdatedAt DateTime?      @map("password_updated_at") @db.Timestamptz(6)
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user              User           @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, type])
+  @@map("auth_methods")
+}
+
+model Session {
+  id            String           @id @default(uuid()) @db.Uuid
+  userId        String           @map("user_id") @db.VarChar(30)
+  tokenHash     String           @unique @map("token_hash") @db.Char(64)
+  csrfTokenHash String?          @map("csrf_token_hash") @db.Char(64)
+  transport     SessionTransport @default(COOKIE)
+  userAgent     String?          @map("user_agent") @db.VarChar(512)
+  ipHash        String?          @map("ip_hash") @db.Char(64)
+  expiresAt     DateTime         @map("expires_at") @db.Timestamptz(6)
+  revokedAt     DateTime?        @map("revoked_at") @db.Timestamptz(6)
+  lastSeenAt    DateTime         @default(now()) @map("last_seen_at") @db.Timestamptz(6)
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  user          User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, revokedAt, expiresAt])
+  @@map("sessions")
+}
+
+model EmailVerificationToken {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @map("user_id") @db.VarChar(30)
+  emailNormalized String    @map("email_normalized") @db.VarChar(320)
+  tokenHash       String    @unique @map("token_hash") @db.Char(64)
+  expiresAt       DateTime  @map("expires_at") @db.Timestamptz(6)
+  consumedAt      DateTime? @map("consumed_at") @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  user            User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, consumedAt])
+  @@map("email_verification_tokens")
+}
+
+model PasswordResetToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.VarChar(30)
+  tokenHash  String    @unique @map("token_hash") @db.Char(64)
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
+  consumedAt DateTime? @map("consumed_at") @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, consumedAt])
+  @@map("password_reset_tokens")
+}
+
+model UsernameClaim {
+  id                 String              @id @default(uuid()) @db.Uuid
+  userId             String              @map("user_id") @db.VarChar(30)
+  usernameDisplay    String              @map("username_display") @db.VarChar(30)
+  usernameNormalized String              @map("username_normalized") @db.VarChar(30)
+  status             UsernameClaimStatus
+  claimedAt          DateTime            @default(now()) @map("claimed_at") @db.Timestamptz(6)
+  releasedAt         DateTime?           @map("released_at") @db.Timestamptz(6)
+  createdAt          DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user               User                @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, status])
+  @@index([usernameNormalized])
+  @@map("username_claims")
+}
+
+model AuditLog {
+  id                    String       @id @default(uuid()) @db.Uuid
+  actorUserId           String?      @map("actor_user_id") @db.VarChar(30)
+  actorVeyId            String?      @map("actor_vey_id") @db.VarChar(30)
+  subjectUserId         String?      @map("subject_user_id") @db.VarChar(30)
+  action                String       @db.VarChar(100)
+  resourceType          String       @map("resource_type") @db.VarChar(60)
+  resourceId            String?      @map("resource_id") @db.VarChar(100)
+  outcome               AuditOutcome
+  ipHash                String?      @map("ip_hash") @db.Char(64)
+  userAgent             String?      @map("user_agent") @db.VarChar(512)
+  metadataJson          Json         @default("{\"schemaVersion\":1}") @map("metadata_json") @db.JsonB
+  metadataSchemaVersion Int          @default(1) @map("metadata_schema_version")
+  createdAt             DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  actorUser             User?        @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  subjectUser           User?        @relation("AuditSubject", fields: [subjectUserId], references: [id], onDelete: SetNull)
+
+  @@index([actorUserId, createdAt])
+  @@index([subjectUserId, createdAt])
+  @@index([action, createdAt])
+  @@map("audit_logs")
+}
+
+model SyncJob {
+  id                   String        @id @default(uuid()) @db.Uuid
+  userId               String        @map("user_id") @db.VarChar(30)
+  jobType              SyncJobType   @map("job_type")
+  targetType           String        @map("target_type") @db.VarChar(40)
+  targetId             String        @map("target_id") @db.VarChar(100)
+  status               SyncJobStatus @default(PENDING)
+  idempotencyKey       String?       @map("idempotency_key") @db.VarChar(128)
+  payloadJson          Json          @default("{\"schemaVersion\":1}") @map("payload_json") @db.JsonB
+  payloadSchemaVersion Int           @default(1) @map("payload_schema_version")
+  attempts             Int           @default(0)
+  maxAttempts          Int           @default(3) @map("max_attempts")
+  runAfter             DateTime      @default(now()) @map("run_after") @db.Timestamptz(6)
+  lockedAt             DateTime?     @map("locked_at") @db.Timestamptz(6)
+  lockedBy             String?       @map("locked_by") @db.VarChar(100)
+  lastErrorCode        String?       @map("last_error_code") @db.VarChar(80)
+  lastErrorMessage     String?       @map("last_error_message") @db.VarChar(500)
+  completedAt          DateTime?     @map("completed_at") @db.Timestamptz(6)
+  createdAt            DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user                 User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([status, runAfter])
+  @@index([userId, jobType, createdAt])
+  @@map("sync_jobs")
+}

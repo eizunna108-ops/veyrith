@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build-api",
+      "type": "shell",
+      "command": "pnpm --filter @veyrith/api build",
+      "problemMatcher": ["$tsc"]
+    }
+  ]
+}
