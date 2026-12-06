@@ -215,6 +215,11 @@ export type UserWhereInput = {
   syncJobs?: Prisma.SyncJobListRelationFilter
   auditLogsActed?: Prisma.AuditLogListRelationFilter
   auditLogsSubject?: Prisma.AuditLogListRelationFilter
+  oauthStates?: Prisma.OAuthStateListRelationFilter
+  externalAccounts?: Prisma.ExternalAccountListRelationFilter
+  syncCursors?: Prisma.SyncCursorListRelationFilter
+  evidenceItems?: Prisma.EvidenceItemListRelationFilter
+  evidenceVerifications?: Prisma.EvidenceVerificationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -235,6 +240,11 @@ export type UserOrderByWithRelationInput = {
   syncJobs?: Prisma.SyncJobOrderByRelationAggregateInput
   auditLogsActed?: Prisma.AuditLogOrderByRelationAggregateInput
   auditLogsSubject?: Prisma.AuditLogOrderByRelationAggregateInput
+  oauthStates?: Prisma.OAuthStateOrderByRelationAggregateInput
+  externalAccounts?: Prisma.ExternalAccountOrderByRelationAggregateInput
+  syncCursors?: Prisma.SyncCursorOrderByRelationAggregateInput
+  evidenceItems?: Prisma.EvidenceItemOrderByRelationAggregateInput
+  evidenceVerifications?: Prisma.EvidenceVerificationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -258,6 +268,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   syncJobs?: Prisma.SyncJobListRelationFilter
   auditLogsActed?: Prisma.AuditLogListRelationFilter
   auditLogsSubject?: Prisma.AuditLogListRelationFilter
+  oauthStates?: Prisma.OAuthStateListRelationFilter
+  externalAccounts?: Prisma.ExternalAccountListRelationFilter
+  syncCursors?: Prisma.SyncCursorListRelationFilter
+  evidenceItems?: Prisma.EvidenceItemListRelationFilter
+  evidenceVerifications?: Prisma.EvidenceVerificationListRelationFilter
 }, "id" | "emailNormalized">
 
 export type UserOrderByWithAggregationInput = {
@@ -306,6 +321,11 @@ export type UserCreateInput = {
   syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -326,6 +346,11 @@ export type UserUncheckedCreateInput = {
   syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -346,6 +371,11 @@ export type UserUpdateInput = {
   syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -366,6 +396,11 @@ export type UserUncheckedUpdateInput = {
   syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -590,6 +625,76 @@ export type UserUpdateOneRequiredWithoutSyncJobsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSyncJobsInput, Prisma.UserUpdateWithoutSyncJobsInput>, Prisma.UserUncheckedUpdateWithoutSyncJobsInput>
 }
 
+export type UserCreateNestedOneWithoutOauthStatesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOauthStatesInput, Prisma.UserUncheckedCreateWithoutOauthStatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthStatesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutOauthStatesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOauthStatesInput, Prisma.UserUncheckedCreateWithoutOauthStatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthStatesInput
+  upsert?: Prisma.UserUpsertWithoutOauthStatesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOauthStatesInput, Prisma.UserUpdateWithoutOauthStatesInput>, Prisma.UserUncheckedUpdateWithoutOauthStatesInput>
+}
+
+export type UserCreateNestedOneWithoutExternalAccountsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExternalAccountsInput, Prisma.UserUncheckedCreateWithoutExternalAccountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExternalAccountsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutExternalAccountsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExternalAccountsInput, Prisma.UserUncheckedCreateWithoutExternalAccountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExternalAccountsInput
+  upsert?: Prisma.UserUpsertWithoutExternalAccountsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExternalAccountsInput, Prisma.UserUpdateWithoutExternalAccountsInput>, Prisma.UserUncheckedUpdateWithoutExternalAccountsInput>
+}
+
+export type UserCreateNestedOneWithoutSyncCursorsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSyncCursorsInput, Prisma.UserUncheckedCreateWithoutSyncCursorsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSyncCursorsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSyncCursorsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSyncCursorsInput, Prisma.UserUncheckedCreateWithoutSyncCursorsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSyncCursorsInput
+  upsert?: Prisma.UserUpsertWithoutSyncCursorsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSyncCursorsInput, Prisma.UserUpdateWithoutSyncCursorsInput>, Prisma.UserUncheckedUpdateWithoutSyncCursorsInput>
+}
+
+export type UserCreateNestedOneWithoutEvidenceItemsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEvidenceItemsInput, Prisma.UserUncheckedCreateWithoutEvidenceItemsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEvidenceItemsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutEvidenceItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEvidenceItemsInput, Prisma.UserUncheckedCreateWithoutEvidenceItemsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEvidenceItemsInput
+  upsert?: Prisma.UserUpsertWithoutEvidenceItemsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEvidenceItemsInput, Prisma.UserUpdateWithoutEvidenceItemsInput>, Prisma.UserUncheckedUpdateWithoutEvidenceItemsInput>
+}
+
+export type UserCreateNestedOneWithoutEvidenceVerificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEvidenceVerificationsInput, Prisma.UserUncheckedCreateWithoutEvidenceVerificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEvidenceVerificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutEvidenceVerificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutEvidenceVerificationsInput, Prisma.UserUncheckedCreateWithoutEvidenceVerificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEvidenceVerificationsInput
+  upsert?: Prisma.UserUpsertWithoutEvidenceVerificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEvidenceVerificationsInput, Prisma.UserUpdateWithoutEvidenceVerificationsInput>, Prisma.UserUncheckedUpdateWithoutEvidenceVerificationsInput>
+}
+
 export type UserCreateWithoutProfileInput = {
   id: string
   email: string
@@ -607,6 +712,11 @@ export type UserCreateWithoutProfileInput = {
   syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProfileInput = {
@@ -626,6 +736,11 @@ export type UserUncheckedCreateWithoutProfileInput = {
   syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProfileInput = {
@@ -661,6 +776,11 @@ export type UserUpdateWithoutProfileInput = {
   syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfileInput = {
@@ -680,6 +800,11 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuthMethodsInput = {
@@ -699,6 +824,11 @@ export type UserCreateWithoutAuthMethodsInput = {
   syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuthMethodsInput = {
@@ -718,6 +848,11 @@ export type UserUncheckedCreateWithoutAuthMethodsInput = {
   syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuthMethodsInput = {
@@ -753,6 +888,11 @@ export type UserUpdateWithoutAuthMethodsInput = {
   syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuthMethodsInput = {
@@ -772,6 +912,11 @@ export type UserUncheckedUpdateWithoutAuthMethodsInput = {
   syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -791,6 +936,11 @@ export type UserCreateWithoutSessionsInput = {
   syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -810,6 +960,11 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -845,6 +1000,11 @@ export type UserUpdateWithoutSessionsInput = {
   syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -864,6 +1024,11 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailVerificationTokensInput = {
@@ -883,6 +1048,11 @@ export type UserCreateWithoutEmailVerificationTokensInput = {
   syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
@@ -902,6 +1072,11 @@ export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
   syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailVerificationTokensInput = {
@@ -937,6 +1112,11 @@ export type UserUpdateWithoutEmailVerificationTokensInput = {
   syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
@@ -956,6 +1136,11 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
   syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -975,6 +1160,11 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -994,6 +1184,11 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -1029,6 +1224,11 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -1048,6 +1248,11 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutUsernameClaimsInput = {
@@ -1067,6 +1272,11 @@ export type UserCreateWithoutUsernameClaimsInput = {
   syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUsernameClaimsInput = {
@@ -1086,6 +1296,11 @@ export type UserUncheckedCreateWithoutUsernameClaimsInput = {
   syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutUsernameClaimsInput = {
@@ -1121,6 +1336,11 @@ export type UserUpdateWithoutUsernameClaimsInput = {
   syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUsernameClaimsInput = {
@@ -1140,6 +1360,11 @@ export type UserUncheckedUpdateWithoutUsernameClaimsInput = {
   syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsActedInput = {
@@ -1159,6 +1384,11 @@ export type UserCreateWithoutAuditLogsActedInput = {
   usernameClaims?: Prisma.UsernameClaimCreateNestedManyWithoutUserInput
   syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
   auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsActedInput = {
@@ -1178,6 +1408,11 @@ export type UserUncheckedCreateWithoutAuditLogsActedInput = {
   usernameClaims?: Prisma.UsernameClaimUncheckedCreateNestedManyWithoutUserInput
   syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
   auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsActedInput = {
@@ -1202,6 +1437,11 @@ export type UserCreateWithoutAuditLogsSubjectInput = {
   usernameClaims?: Prisma.UsernameClaimCreateNestedManyWithoutUserInput
   syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsSubjectInput = {
@@ -1221,6 +1461,11 @@ export type UserUncheckedCreateWithoutAuditLogsSubjectInput = {
   usernameClaims?: Prisma.UsernameClaimUncheckedCreateNestedManyWithoutUserInput
   syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsSubjectInput = {
@@ -1256,6 +1501,11 @@ export type UserUpdateWithoutAuditLogsActedInput = {
   usernameClaims?: Prisma.UsernameClaimUpdateManyWithoutUserNestedInput
   syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsActedInput = {
@@ -1275,6 +1525,11 @@ export type UserUncheckedUpdateWithoutAuditLogsActedInput = {
   usernameClaims?: Prisma.UsernameClaimUncheckedUpdateManyWithoutUserNestedInput
   syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAuditLogsSubjectInput = {
@@ -1305,6 +1560,11 @@ export type UserUpdateWithoutAuditLogsSubjectInput = {
   usernameClaims?: Prisma.UsernameClaimUpdateManyWithoutUserNestedInput
   syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsSubjectInput = {
@@ -1324,6 +1584,11 @@ export type UserUncheckedUpdateWithoutAuditLogsSubjectInput = {
   usernameClaims?: Prisma.UsernameClaimUncheckedUpdateManyWithoutUserNestedInput
   syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSyncJobsInput = {
@@ -1343,6 +1608,11 @@ export type UserCreateWithoutSyncJobsInput = {
   usernameClaims?: Prisma.UsernameClaimCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSyncJobsInput = {
@@ -1362,6 +1632,11 @@ export type UserUncheckedCreateWithoutSyncJobsInput = {
   usernameClaims?: Prisma.UsernameClaimUncheckedCreateNestedManyWithoutUserInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
   auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSyncJobsInput = {
@@ -1397,6 +1672,11 @@ export type UserUpdateWithoutSyncJobsInput = {
   usernameClaims?: Prisma.UsernameClaimUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSyncJobsInput = {
@@ -1416,6 +1696,571 @@ export type UserUncheckedUpdateWithoutSyncJobsInput = {
   usernameClaims?: Prisma.UsernameClaimUncheckedUpdateManyWithoutUserNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
   auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutOauthStatesInput = {
+  id: string
+  email: string
+  emailNormalized: string
+  emailVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  authMethods?: Prisma.AuthMethodCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  usernameClaims?: Prisma.UsernameClaimCreateNestedManyWithoutUserInput
+  syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutOauthStatesInput = {
+  id: string
+  email: string
+  emailNormalized: string
+  emailVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  authMethods?: Prisma.AuthMethodUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  usernameClaims?: Prisma.UsernameClaimUncheckedCreateNestedManyWithoutUserInput
+  syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutOauthStatesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOauthStatesInput, Prisma.UserUncheckedCreateWithoutOauthStatesInput>
+}
+
+export type UserUpsertWithoutOauthStatesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOauthStatesInput, Prisma.UserUncheckedUpdateWithoutOauthStatesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOauthStatesInput, Prisma.UserUncheckedCreateWithoutOauthStatesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOauthStatesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOauthStatesInput, Prisma.UserUncheckedUpdateWithoutOauthStatesInput>
+}
+
+export type UserUpdateWithoutOauthStatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  authMethods?: Prisma.AuthMethodUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  usernameClaims?: Prisma.UsernameClaimUpdateManyWithoutUserNestedInput
+  syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOauthStatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  authMethods?: Prisma.AuthMethodUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  usernameClaims?: Prisma.UsernameClaimUncheckedUpdateManyWithoutUserNestedInput
+  syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutExternalAccountsInput = {
+  id: string
+  email: string
+  emailNormalized: string
+  emailVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  authMethods?: Prisma.AuthMethodCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  usernameClaims?: Prisma.UsernameClaimCreateNestedManyWithoutUserInput
+  syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutExternalAccountsInput = {
+  id: string
+  email: string
+  emailNormalized: string
+  emailVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  authMethods?: Prisma.AuthMethodUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  usernameClaims?: Prisma.UsernameClaimUncheckedCreateNestedManyWithoutUserInput
+  syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutExternalAccountsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutExternalAccountsInput, Prisma.UserUncheckedCreateWithoutExternalAccountsInput>
+}
+
+export type UserUpsertWithoutExternalAccountsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutExternalAccountsInput, Prisma.UserUncheckedUpdateWithoutExternalAccountsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutExternalAccountsInput, Prisma.UserUncheckedCreateWithoutExternalAccountsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutExternalAccountsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutExternalAccountsInput, Prisma.UserUncheckedUpdateWithoutExternalAccountsInput>
+}
+
+export type UserUpdateWithoutExternalAccountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  authMethods?: Prisma.AuthMethodUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  usernameClaims?: Prisma.UsernameClaimUpdateManyWithoutUserNestedInput
+  syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutExternalAccountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  authMethods?: Prisma.AuthMethodUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  usernameClaims?: Prisma.UsernameClaimUncheckedUpdateManyWithoutUserNestedInput
+  syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSyncCursorsInput = {
+  id: string
+  email: string
+  emailNormalized: string
+  emailVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  authMethods?: Prisma.AuthMethodCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  usernameClaims?: Prisma.UsernameClaimCreateNestedManyWithoutUserInput
+  syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSyncCursorsInput = {
+  id: string
+  email: string
+  emailNormalized: string
+  emailVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  authMethods?: Prisma.AuthMethodUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  usernameClaims?: Prisma.UsernameClaimUncheckedCreateNestedManyWithoutUserInput
+  syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSyncCursorsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSyncCursorsInput, Prisma.UserUncheckedCreateWithoutSyncCursorsInput>
+}
+
+export type UserUpsertWithoutSyncCursorsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSyncCursorsInput, Prisma.UserUncheckedUpdateWithoutSyncCursorsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSyncCursorsInput, Prisma.UserUncheckedCreateWithoutSyncCursorsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSyncCursorsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSyncCursorsInput, Prisma.UserUncheckedUpdateWithoutSyncCursorsInput>
+}
+
+export type UserUpdateWithoutSyncCursorsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  authMethods?: Prisma.AuthMethodUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  usernameClaims?: Prisma.UsernameClaimUpdateManyWithoutUserNestedInput
+  syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSyncCursorsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  authMethods?: Prisma.AuthMethodUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  usernameClaims?: Prisma.UsernameClaimUncheckedUpdateManyWithoutUserNestedInput
+  syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutEvidenceItemsInput = {
+  id: string
+  email: string
+  emailNormalized: string
+  emailVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  authMethods?: Prisma.AuthMethodCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  usernameClaims?: Prisma.UsernameClaimCreateNestedManyWithoutUserInput
+  syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutEvidenceItemsInput = {
+  id: string
+  email: string
+  emailNormalized: string
+  emailVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  authMethods?: Prisma.AuthMethodUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  usernameClaims?: Prisma.UsernameClaimUncheckedCreateNestedManyWithoutUserInput
+  syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutEvidenceItemsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEvidenceItemsInput, Prisma.UserUncheckedCreateWithoutEvidenceItemsInput>
+}
+
+export type UserUpsertWithoutEvidenceItemsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEvidenceItemsInput, Prisma.UserUncheckedUpdateWithoutEvidenceItemsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEvidenceItemsInput, Prisma.UserUncheckedCreateWithoutEvidenceItemsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEvidenceItemsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEvidenceItemsInput, Prisma.UserUncheckedUpdateWithoutEvidenceItemsInput>
+}
+
+export type UserUpdateWithoutEvidenceItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  authMethods?: Prisma.AuthMethodUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  usernameClaims?: Prisma.UsernameClaimUpdateManyWithoutUserNestedInput
+  syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEvidenceItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  authMethods?: Prisma.AuthMethodUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  usernameClaims?: Prisma.UsernameClaimUncheckedUpdateManyWithoutUserNestedInput
+  syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceVerifications?: Prisma.EvidenceVerificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutEvidenceVerificationsInput = {
+  id: string
+  email: string
+  emailNormalized: string
+  emailVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileCreateNestedOneWithoutUserInput
+  authMethods?: Prisma.AuthMethodCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  usernameClaims?: Prisma.UsernameClaimCreateNestedManyWithoutUserInput
+  syncJobs?: Prisma.SyncJobCreateNestedManyWithoutUserInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
+  auditLogsSubject?: Prisma.AuditLogCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutEvidenceVerificationsInput = {
+  id: string
+  email: string
+  emailNormalized: string
+  emailVerifiedAt?: Date | string | null
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.ProfileUncheckedCreateNestedOneWithoutUserInput
+  authMethods?: Prisma.AuthMethodUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  usernameClaims?: Prisma.UsernameClaimUncheckedCreateNestedManyWithoutUserInput
+  syncJobs?: Prisma.SyncJobUncheckedCreateNestedManyWithoutUserInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsSubject?: Prisma.AuditLogUncheckedCreateNestedManyWithoutSubjectUserInput
+  oauthStates?: Prisma.OAuthStateUncheckedCreateNestedManyWithoutUserInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedCreateNestedManyWithoutUserInput
+  syncCursors?: Prisma.SyncCursorUncheckedCreateNestedManyWithoutUserInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutEvidenceVerificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutEvidenceVerificationsInput, Prisma.UserUncheckedCreateWithoutEvidenceVerificationsInput>
+}
+
+export type UserUpsertWithoutEvidenceVerificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutEvidenceVerificationsInput, Prisma.UserUncheckedUpdateWithoutEvidenceVerificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutEvidenceVerificationsInput, Prisma.UserUncheckedCreateWithoutEvidenceVerificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEvidenceVerificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutEvidenceVerificationsInput, Prisma.UserUncheckedUpdateWithoutEvidenceVerificationsInput>
+}
+
+export type UserUpdateWithoutEvidenceVerificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUpdateOneWithoutUserNestedInput
+  authMethods?: Prisma.AuthMethodUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  usernameClaims?: Prisma.UsernameClaimUpdateManyWithoutUserNestedInput
+  syncJobs?: Prisma.SyncJobUpdateManyWithoutUserNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
+  auditLogsSubject?: Prisma.AuditLogUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEvidenceVerificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.ProfileUncheckedUpdateOneWithoutUserNestedInput
+  authMethods?: Prisma.AuthMethodUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  usernameClaims?: Prisma.UsernameClaimUncheckedUpdateManyWithoutUserNestedInput
+  syncJobs?: Prisma.SyncJobUncheckedUpdateManyWithoutUserNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsSubject?: Prisma.AuditLogUncheckedUpdateManyWithoutSubjectUserNestedInput
+  oauthStates?: Prisma.OAuthStateUncheckedUpdateManyWithoutUserNestedInput
+  externalAccounts?: Prisma.ExternalAccountUncheckedUpdateManyWithoutUserNestedInput
+  syncCursors?: Prisma.SyncCursorUncheckedUpdateManyWithoutUserNestedInput
+  evidenceItems?: Prisma.EvidenceItemUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1432,6 +2277,11 @@ export type UserCountOutputType = {
   syncJobs: number
   auditLogsActed: number
   auditLogsSubject: number
+  oauthStates: number
+  externalAccounts: number
+  syncCursors: number
+  evidenceItems: number
+  evidenceVerifications: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1443,6 +2293,11 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   syncJobs?: boolean | UserCountOutputTypeCountSyncJobsArgs
   auditLogsActed?: boolean | UserCountOutputTypeCountAuditLogsActedArgs
   auditLogsSubject?: boolean | UserCountOutputTypeCountAuditLogsSubjectArgs
+  oauthStates?: boolean | UserCountOutputTypeCountOauthStatesArgs
+  externalAccounts?: boolean | UserCountOutputTypeCountExternalAccountsArgs
+  syncCursors?: boolean | UserCountOutputTypeCountSyncCursorsArgs
+  evidenceItems?: boolean | UserCountOutputTypeCountEvidenceItemsArgs
+  evidenceVerifications?: boolean | UserCountOutputTypeCountEvidenceVerificationsArgs
 }
 
 /**
@@ -1511,6 +2366,41 @@ export type UserCountOutputTypeCountAuditLogsSubjectArgs<ExtArgs extends runtime
   where?: Prisma.AuditLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOauthStatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OAuthStateWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountExternalAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExternalAccountWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSyncCursorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SyncCursorWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEvidenceItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EvidenceItemWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEvidenceVerificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EvidenceVerificationWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1530,6 +2420,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   syncJobs?: boolean | Prisma.User$syncJobsArgs<ExtArgs>
   auditLogsActed?: boolean | Prisma.User$auditLogsActedArgs<ExtArgs>
   auditLogsSubject?: boolean | Prisma.User$auditLogsSubjectArgs<ExtArgs>
+  oauthStates?: boolean | Prisma.User$oauthStatesArgs<ExtArgs>
+  externalAccounts?: boolean | Prisma.User$externalAccountsArgs<ExtArgs>
+  syncCursors?: boolean | Prisma.User$syncCursorsArgs<ExtArgs>
+  evidenceItems?: boolean | Prisma.User$evidenceItemsArgs<ExtArgs>
+  evidenceVerifications?: boolean | Prisma.User$evidenceVerificationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1577,6 +2472,11 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   syncJobs?: boolean | Prisma.User$syncJobsArgs<ExtArgs>
   auditLogsActed?: boolean | Prisma.User$auditLogsActedArgs<ExtArgs>
   auditLogsSubject?: boolean | Prisma.User$auditLogsSubjectArgs<ExtArgs>
+  oauthStates?: boolean | Prisma.User$oauthStatesArgs<ExtArgs>
+  externalAccounts?: boolean | Prisma.User$externalAccountsArgs<ExtArgs>
+  syncCursors?: boolean | Prisma.User$syncCursorsArgs<ExtArgs>
+  evidenceItems?: boolean | Prisma.User$evidenceItemsArgs<ExtArgs>
+  evidenceVerifications?: boolean | Prisma.User$evidenceVerificationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1594,6 +2494,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     syncJobs: Prisma.$SyncJobPayload<ExtArgs>[]
     auditLogsActed: Prisma.$AuditLogPayload<ExtArgs>[]
     auditLogsSubject: Prisma.$AuditLogPayload<ExtArgs>[]
+    oauthStates: Prisma.$OAuthStatePayload<ExtArgs>[]
+    externalAccounts: Prisma.$ExternalAccountPayload<ExtArgs>[]
+    syncCursors: Prisma.$SyncCursorPayload<ExtArgs>[]
+    evidenceItems: Prisma.$EvidenceItemPayload<ExtArgs>[]
+    evidenceVerifications: Prisma.$EvidenceVerificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2007,6 +2912,11 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   syncJobs<T extends Prisma.User$syncJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$syncJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SyncJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogsActed<T extends Prisma.User$auditLogsActedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsActedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogsSubject<T extends Prisma.User$auditLogsSubjectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsSubjectArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  oauthStates<T extends Prisma.User$oauthStatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$oauthStatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OAuthStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  externalAccounts<T extends Prisma.User$externalAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$externalAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExternalAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  syncCursors<T extends Prisma.User$syncCursorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$syncCursorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SyncCursorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  evidenceItems<T extends Prisma.User$evidenceItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$evidenceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EvidenceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  evidenceVerifications<T extends Prisma.User$evidenceVerificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$evidenceVerificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EvidenceVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2645,6 +3555,126 @@ export type User$auditLogsSubjectArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.oauthStates
+ */
+export type User$oauthStatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OAuthState
+   */
+  select?: Prisma.OAuthStateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OAuthState
+   */
+  omit?: Prisma.OAuthStateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OAuthStateInclude<ExtArgs> | null
+  where?: Prisma.OAuthStateWhereInput
+  orderBy?: Prisma.OAuthStateOrderByWithRelationInput | Prisma.OAuthStateOrderByWithRelationInput[]
+  cursor?: Prisma.OAuthStateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OAuthStateScalarFieldEnum | Prisma.OAuthStateScalarFieldEnum[]
+}
+
+/**
+ * User.externalAccounts
+ */
+export type User$externalAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExternalAccount
+   */
+  select?: Prisma.ExternalAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExternalAccount
+   */
+  omit?: Prisma.ExternalAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExternalAccountInclude<ExtArgs> | null
+  where?: Prisma.ExternalAccountWhereInput
+  orderBy?: Prisma.ExternalAccountOrderByWithRelationInput | Prisma.ExternalAccountOrderByWithRelationInput[]
+  cursor?: Prisma.ExternalAccountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExternalAccountScalarFieldEnum | Prisma.ExternalAccountScalarFieldEnum[]
+}
+
+/**
+ * User.syncCursors
+ */
+export type User$syncCursorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SyncCursor
+   */
+  select?: Prisma.SyncCursorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SyncCursor
+   */
+  omit?: Prisma.SyncCursorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SyncCursorInclude<ExtArgs> | null
+  where?: Prisma.SyncCursorWhereInput
+  orderBy?: Prisma.SyncCursorOrderByWithRelationInput | Prisma.SyncCursorOrderByWithRelationInput[]
+  cursor?: Prisma.SyncCursorWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SyncCursorScalarFieldEnum | Prisma.SyncCursorScalarFieldEnum[]
+}
+
+/**
+ * User.evidenceItems
+ */
+export type User$evidenceItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EvidenceItem
+   */
+  select?: Prisma.EvidenceItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EvidenceItem
+   */
+  omit?: Prisma.EvidenceItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EvidenceItemInclude<ExtArgs> | null
+  where?: Prisma.EvidenceItemWhereInput
+  orderBy?: Prisma.EvidenceItemOrderByWithRelationInput | Prisma.EvidenceItemOrderByWithRelationInput[]
+  cursor?: Prisma.EvidenceItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EvidenceItemScalarFieldEnum | Prisma.EvidenceItemScalarFieldEnum[]
+}
+
+/**
+ * User.evidenceVerifications
+ */
+export type User$evidenceVerificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EvidenceVerification
+   */
+  select?: Prisma.EvidenceVerificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EvidenceVerification
+   */
+  omit?: Prisma.EvidenceVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EvidenceVerificationInclude<ExtArgs> | null
+  where?: Prisma.EvidenceVerificationWhereInput
+  orderBy?: Prisma.EvidenceVerificationOrderByWithRelationInput | Prisma.EvidenceVerificationOrderByWithRelationInput[]
+  cursor?: Prisma.EvidenceVerificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EvidenceVerificationScalarFieldEnum | Prisma.EvidenceVerificationScalarFieldEnum[]
 }
 
 /**

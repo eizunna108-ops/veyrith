@@ -57,6 +57,7 @@ export type SyncJobMinAggregateOutputType = {
   completedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  externalAccountId: string | null
 }
 
 export type SyncJobMaxAggregateOutputType = {
@@ -78,6 +79,7 @@ export type SyncJobMaxAggregateOutputType = {
   completedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  externalAccountId: string | null
 }
 
 export type SyncJobCountAggregateOutputType = {
@@ -100,6 +102,7 @@ export type SyncJobCountAggregateOutputType = {
   completedAt: number
   createdAt: number
   updatedAt: number
+  externalAccountId: number
   _all: number
 }
 
@@ -135,6 +138,7 @@ export type SyncJobMinAggregateInputType = {
   completedAt?: true
   createdAt?: true
   updatedAt?: true
+  externalAccountId?: true
 }
 
 export type SyncJobMaxAggregateInputType = {
@@ -156,6 +160,7 @@ export type SyncJobMaxAggregateInputType = {
   completedAt?: true
   createdAt?: true
   updatedAt?: true
+  externalAccountId?: true
 }
 
 export type SyncJobCountAggregateInputType = {
@@ -178,6 +183,7 @@ export type SyncJobCountAggregateInputType = {
   completedAt?: true
   createdAt?: true
   updatedAt?: true
+  externalAccountId?: true
   _all?: true
 }
 
@@ -287,6 +293,7 @@ export type SyncJobGroupByOutputType = {
   completedAt: Date | null
   createdAt: Date
   updatedAt: Date
+  externalAccountId: string | null
   _count: SyncJobCountAggregateOutputType | null
   _avg: SyncJobAvgAggregateOutputType | null
   _sum: SyncJobSumAggregateOutputType | null
@@ -332,6 +339,8 @@ export type SyncJobWhereInput = {
   completedAt?: Prisma.DateTimeNullableFilter<"SyncJob"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SyncJob"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SyncJob"> | Date | string
+  externalAccountId?: Prisma.UuidNullableFilter<"SyncJob"> | string | null
+  externalAccount?: Prisma.XOR<Prisma.ExternalAccountNullableScalarRelationFilter, Prisma.ExternalAccountWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
@@ -355,6 +364,8 @@ export type SyncJobOrderByWithRelationInput = {
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  externalAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalAccount?: Prisma.ExternalAccountOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -381,6 +392,8 @@ export type SyncJobWhereUniqueInput = Prisma.AtLeast<{
   completedAt?: Prisma.DateTimeNullableFilter<"SyncJob"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SyncJob"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SyncJob"> | Date | string
+  externalAccountId?: Prisma.UuidNullableFilter<"SyncJob"> | string | null
+  externalAccount?: Prisma.XOR<Prisma.ExternalAccountNullableScalarRelationFilter, Prisma.ExternalAccountWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
 
@@ -404,6 +417,7 @@ export type SyncJobOrderByWithAggregationInput = {
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  externalAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SyncJobCountOrderByAggregateInput
   _avg?: Prisma.SyncJobAvgOrderByAggregateInput
   _max?: Prisma.SyncJobMaxOrderByAggregateInput
@@ -434,6 +448,7 @@ export type SyncJobScalarWhereWithAggregatesInput = {
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SyncJob"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SyncJob"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"SyncJob"> | Date | string
+  externalAccountId?: Prisma.UuidNullableWithAggregatesFilter<"SyncJob"> | string | null
 }
 
 export type SyncJobCreateInput = {
@@ -455,6 +470,7 @@ export type SyncJobCreateInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  externalAccount?: Prisma.ExternalAccountCreateNestedOneWithoutSyncJobsInput
   user: Prisma.UserCreateNestedOneWithoutSyncJobsInput
 }
 
@@ -478,6 +494,7 @@ export type SyncJobUncheckedCreateInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  externalAccountId?: string | null
 }
 
 export type SyncJobUpdateInput = {
@@ -499,6 +516,7 @@ export type SyncJobUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalAccount?: Prisma.ExternalAccountUpdateOneWithoutSyncJobsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutSyncJobsNestedInput
 }
 
@@ -522,6 +540,7 @@ export type SyncJobUncheckedUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SyncJobCreateManyInput = {
@@ -544,6 +563,7 @@ export type SyncJobCreateManyInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  externalAccountId?: string | null
 }
 
 export type SyncJobUpdateManyMutationInput = {
@@ -587,6 +607,7 @@ export type SyncJobUncheckedUpdateManyInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SyncJobListRelationFilter = {
@@ -619,6 +640,7 @@ export type SyncJobCountOrderByAggregateInput = {
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  externalAccountId?: Prisma.SortOrder
 }
 
 export type SyncJobAvgOrderByAggregateInput = {
@@ -646,6 +668,7 @@ export type SyncJobMaxOrderByAggregateInput = {
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  externalAccountId?: Prisma.SortOrder
 }
 
 export type SyncJobMinOrderByAggregateInput = {
@@ -667,6 +690,7 @@ export type SyncJobMinOrderByAggregateInput = {
   completedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  externalAccountId?: Prisma.SortOrder
 }
 
 export type SyncJobSumOrderByAggregateInput = {
@@ -725,6 +749,48 @@ export type EnumSyncJobStatusFieldUpdateOperationsInput = {
   set?: $Enums.SyncJobStatus
 }
 
+export type SyncJobCreateNestedManyWithoutExternalAccountInput = {
+  create?: Prisma.XOR<Prisma.SyncJobCreateWithoutExternalAccountInput, Prisma.SyncJobUncheckedCreateWithoutExternalAccountInput> | Prisma.SyncJobCreateWithoutExternalAccountInput[] | Prisma.SyncJobUncheckedCreateWithoutExternalAccountInput[]
+  connectOrCreate?: Prisma.SyncJobCreateOrConnectWithoutExternalAccountInput | Prisma.SyncJobCreateOrConnectWithoutExternalAccountInput[]
+  createMany?: Prisma.SyncJobCreateManyExternalAccountInputEnvelope
+  connect?: Prisma.SyncJobWhereUniqueInput | Prisma.SyncJobWhereUniqueInput[]
+}
+
+export type SyncJobUncheckedCreateNestedManyWithoutExternalAccountInput = {
+  create?: Prisma.XOR<Prisma.SyncJobCreateWithoutExternalAccountInput, Prisma.SyncJobUncheckedCreateWithoutExternalAccountInput> | Prisma.SyncJobCreateWithoutExternalAccountInput[] | Prisma.SyncJobUncheckedCreateWithoutExternalAccountInput[]
+  connectOrCreate?: Prisma.SyncJobCreateOrConnectWithoutExternalAccountInput | Prisma.SyncJobCreateOrConnectWithoutExternalAccountInput[]
+  createMany?: Prisma.SyncJobCreateManyExternalAccountInputEnvelope
+  connect?: Prisma.SyncJobWhereUniqueInput | Prisma.SyncJobWhereUniqueInput[]
+}
+
+export type SyncJobUpdateManyWithoutExternalAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.SyncJobCreateWithoutExternalAccountInput, Prisma.SyncJobUncheckedCreateWithoutExternalAccountInput> | Prisma.SyncJobCreateWithoutExternalAccountInput[] | Prisma.SyncJobUncheckedCreateWithoutExternalAccountInput[]
+  connectOrCreate?: Prisma.SyncJobCreateOrConnectWithoutExternalAccountInput | Prisma.SyncJobCreateOrConnectWithoutExternalAccountInput[]
+  upsert?: Prisma.SyncJobUpsertWithWhereUniqueWithoutExternalAccountInput | Prisma.SyncJobUpsertWithWhereUniqueWithoutExternalAccountInput[]
+  createMany?: Prisma.SyncJobCreateManyExternalAccountInputEnvelope
+  set?: Prisma.SyncJobWhereUniqueInput | Prisma.SyncJobWhereUniqueInput[]
+  disconnect?: Prisma.SyncJobWhereUniqueInput | Prisma.SyncJobWhereUniqueInput[]
+  delete?: Prisma.SyncJobWhereUniqueInput | Prisma.SyncJobWhereUniqueInput[]
+  connect?: Prisma.SyncJobWhereUniqueInput | Prisma.SyncJobWhereUniqueInput[]
+  update?: Prisma.SyncJobUpdateWithWhereUniqueWithoutExternalAccountInput | Prisma.SyncJobUpdateWithWhereUniqueWithoutExternalAccountInput[]
+  updateMany?: Prisma.SyncJobUpdateManyWithWhereWithoutExternalAccountInput | Prisma.SyncJobUpdateManyWithWhereWithoutExternalAccountInput[]
+  deleteMany?: Prisma.SyncJobScalarWhereInput | Prisma.SyncJobScalarWhereInput[]
+}
+
+export type SyncJobUncheckedUpdateManyWithoutExternalAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.SyncJobCreateWithoutExternalAccountInput, Prisma.SyncJobUncheckedCreateWithoutExternalAccountInput> | Prisma.SyncJobCreateWithoutExternalAccountInput[] | Prisma.SyncJobUncheckedCreateWithoutExternalAccountInput[]
+  connectOrCreate?: Prisma.SyncJobCreateOrConnectWithoutExternalAccountInput | Prisma.SyncJobCreateOrConnectWithoutExternalAccountInput[]
+  upsert?: Prisma.SyncJobUpsertWithWhereUniqueWithoutExternalAccountInput | Prisma.SyncJobUpsertWithWhereUniqueWithoutExternalAccountInput[]
+  createMany?: Prisma.SyncJobCreateManyExternalAccountInputEnvelope
+  set?: Prisma.SyncJobWhereUniqueInput | Prisma.SyncJobWhereUniqueInput[]
+  disconnect?: Prisma.SyncJobWhereUniqueInput | Prisma.SyncJobWhereUniqueInput[]
+  delete?: Prisma.SyncJobWhereUniqueInput | Prisma.SyncJobWhereUniqueInput[]
+  connect?: Prisma.SyncJobWhereUniqueInput | Prisma.SyncJobWhereUniqueInput[]
+  update?: Prisma.SyncJobUpdateWithWhereUniqueWithoutExternalAccountInput | Prisma.SyncJobUpdateWithWhereUniqueWithoutExternalAccountInput[]
+  updateMany?: Prisma.SyncJobUpdateManyWithWhereWithoutExternalAccountInput | Prisma.SyncJobUpdateManyWithWhereWithoutExternalAccountInput[]
+  deleteMany?: Prisma.SyncJobScalarWhereInput | Prisma.SyncJobScalarWhereInput[]
+}
+
 export type SyncJobCreateWithoutUserInput = {
   id?: string
   jobType: $Enums.SyncJobType
@@ -744,6 +810,7 @@ export type SyncJobCreateWithoutUserInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  externalAccount?: Prisma.ExternalAccountCreateNestedOneWithoutSyncJobsInput
 }
 
 export type SyncJobUncheckedCreateWithoutUserInput = {
@@ -765,6 +832,7 @@ export type SyncJobUncheckedCreateWithoutUserInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  externalAccountId?: string | null
 }
 
 export type SyncJobCreateOrConnectWithoutUserInput = {
@@ -816,6 +884,76 @@ export type SyncJobScalarWhereInput = {
   completedAt?: Prisma.DateTimeNullableFilter<"SyncJob"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"SyncJob"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SyncJob"> | Date | string
+  externalAccountId?: Prisma.UuidNullableFilter<"SyncJob"> | string | null
+}
+
+export type SyncJobCreateWithoutExternalAccountInput = {
+  id?: string
+  jobType: $Enums.SyncJobType
+  targetType: string
+  targetId: string
+  status?: $Enums.SyncJobStatus
+  idempotencyKey?: string | null
+  payloadJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  payloadSchemaVersion?: number
+  attempts?: number
+  maxAttempts?: number
+  runAfter?: Date | string
+  lockedAt?: Date | string | null
+  lockedBy?: string | null
+  lastErrorCode?: string | null
+  lastErrorMessage?: string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutSyncJobsInput
+}
+
+export type SyncJobUncheckedCreateWithoutExternalAccountInput = {
+  id?: string
+  jobType: $Enums.SyncJobType
+  targetType: string
+  targetId: string
+  status?: $Enums.SyncJobStatus
+  idempotencyKey?: string | null
+  payloadJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  payloadSchemaVersion?: number
+  attempts?: number
+  maxAttempts?: number
+  runAfter?: Date | string
+  lockedAt?: Date | string | null
+  lockedBy?: string | null
+  lastErrorCode?: string | null
+  lastErrorMessage?: string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SyncJobCreateOrConnectWithoutExternalAccountInput = {
+  where: Prisma.SyncJobWhereUniqueInput
+  create: Prisma.XOR<Prisma.SyncJobCreateWithoutExternalAccountInput, Prisma.SyncJobUncheckedCreateWithoutExternalAccountInput>
+}
+
+export type SyncJobCreateManyExternalAccountInputEnvelope = {
+  data: Prisma.SyncJobCreateManyExternalAccountInput | Prisma.SyncJobCreateManyExternalAccountInput[]
+  skipDuplicates?: boolean
+}
+
+export type SyncJobUpsertWithWhereUniqueWithoutExternalAccountInput = {
+  where: Prisma.SyncJobWhereUniqueInput
+  update: Prisma.XOR<Prisma.SyncJobUpdateWithoutExternalAccountInput, Prisma.SyncJobUncheckedUpdateWithoutExternalAccountInput>
+  create: Prisma.XOR<Prisma.SyncJobCreateWithoutExternalAccountInput, Prisma.SyncJobUncheckedCreateWithoutExternalAccountInput>
+}
+
+export type SyncJobUpdateWithWhereUniqueWithoutExternalAccountInput = {
+  where: Prisma.SyncJobWhereUniqueInput
+  data: Prisma.XOR<Prisma.SyncJobUpdateWithoutExternalAccountInput, Prisma.SyncJobUncheckedUpdateWithoutExternalAccountInput>
+}
+
+export type SyncJobUpdateManyWithWhereWithoutExternalAccountInput = {
+  where: Prisma.SyncJobScalarWhereInput
+  data: Prisma.XOR<Prisma.SyncJobUpdateManyMutationInput, Prisma.SyncJobUncheckedUpdateManyWithoutExternalAccountInput>
 }
 
 export type SyncJobCreateManyUserInput = {
@@ -837,6 +975,7 @@ export type SyncJobCreateManyUserInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  externalAccountId?: string | null
 }
 
 export type SyncJobUpdateWithoutUserInput = {
@@ -858,6 +997,7 @@ export type SyncJobUpdateWithoutUserInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalAccount?: Prisma.ExternalAccountUpdateOneWithoutSyncJobsNestedInput
 }
 
 export type SyncJobUncheckedUpdateWithoutUserInput = {
@@ -879,9 +1019,96 @@ export type SyncJobUncheckedUpdateWithoutUserInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type SyncJobUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jobType?: Prisma.EnumSyncJobTypeFieldUpdateOperationsInput | $Enums.SyncJobType
+  targetType?: Prisma.StringFieldUpdateOperationsInput | string
+  targetId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSyncJobStatusFieldUpdateOperationsInput | $Enums.SyncJobStatus
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payloadJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  payloadSchemaVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  maxAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  runAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  externalAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type SyncJobCreateManyExternalAccountInput = {
+  id?: string
+  jobType: $Enums.SyncJobType
+  targetType: string
+  targetId: string
+  status?: $Enums.SyncJobStatus
+  idempotencyKey?: string | null
+  payloadJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  payloadSchemaVersion?: number
+  attempts?: number
+  maxAttempts?: number
+  runAfter?: Date | string
+  lockedAt?: Date | string | null
+  lockedBy?: string | null
+  lastErrorCode?: string | null
+  lastErrorMessage?: string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SyncJobUpdateWithoutExternalAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jobType?: Prisma.EnumSyncJobTypeFieldUpdateOperationsInput | $Enums.SyncJobType
+  targetType?: Prisma.StringFieldUpdateOperationsInput | string
+  targetId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSyncJobStatusFieldUpdateOperationsInput | $Enums.SyncJobStatus
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payloadJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  payloadSchemaVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  maxAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  runAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutSyncJobsNestedInput
+}
+
+export type SyncJobUncheckedUpdateWithoutExternalAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jobType?: Prisma.EnumSyncJobTypeFieldUpdateOperationsInput | $Enums.SyncJobType
+  targetType?: Prisma.StringFieldUpdateOperationsInput | string
+  targetId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSyncJobStatusFieldUpdateOperationsInput | $Enums.SyncJobStatus
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payloadJson?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  payloadSchemaVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  attempts?: Prisma.IntFieldUpdateOperationsInput | number
+  maxAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  runAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastErrorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SyncJobUncheckedUpdateManyWithoutExternalAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jobType?: Prisma.EnumSyncJobTypeFieldUpdateOperationsInput | $Enums.SyncJobType
   targetType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -924,6 +1151,8 @@ export type SyncJobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  externalAccountId?: boolean
+  externalAccount?: boolean | Prisma.SyncJob$externalAccountArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["syncJob"]>
 
@@ -947,6 +1176,8 @@ export type SyncJobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  externalAccountId?: boolean
+  externalAccount?: boolean | Prisma.SyncJob$externalAccountArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["syncJob"]>
 
@@ -970,6 +1201,8 @@ export type SyncJobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  externalAccountId?: boolean
+  externalAccount?: boolean | Prisma.SyncJob$externalAccountArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["syncJob"]>
 
@@ -993,22 +1226,27 @@ export type SyncJobSelectScalar = {
   completedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  externalAccountId?: boolean
 }
 
-export type SyncJobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "jobType" | "targetType" | "targetId" | "status" | "idempotencyKey" | "payloadJson" | "payloadSchemaVersion" | "attempts" | "maxAttempts" | "runAfter" | "lockedAt" | "lockedBy" | "lastErrorCode" | "lastErrorMessage" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["syncJob"]>
+export type SyncJobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "jobType" | "targetType" | "targetId" | "status" | "idempotencyKey" | "payloadJson" | "payloadSchemaVersion" | "attempts" | "maxAttempts" | "runAfter" | "lockedAt" | "lockedBy" | "lastErrorCode" | "lastErrorMessage" | "completedAt" | "createdAt" | "updatedAt" | "externalAccountId", ExtArgs["result"]["syncJob"]>
 export type SyncJobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  externalAccount?: boolean | Prisma.SyncJob$externalAccountArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type SyncJobIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  externalAccount?: boolean | Prisma.SyncJob$externalAccountArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type SyncJobIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  externalAccount?: boolean | Prisma.SyncJob$externalAccountArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $SyncJobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SyncJob"
   objects: {
+    externalAccount: Prisma.$ExternalAccountPayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1031,6 +1269,7 @@ export type $SyncJobPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     completedAt: Date | null
     createdAt: Date
     updatedAt: Date
+    externalAccountId: string | null
   }, ExtArgs["result"]["syncJob"]>
   composites: {}
 }
@@ -1425,6 +1664,7 @@ readonly fields: SyncJobFieldRefs;
  */
 export interface Prisma__SyncJobClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  externalAccount<T extends Prisma.SyncJob$externalAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SyncJob$externalAccountArgs<ExtArgs>>): Prisma.Prisma__ExternalAccountClient<runtime.Types.Result.GetResult<Prisma.$ExternalAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1474,6 +1714,7 @@ export interface SyncJobFieldRefs {
   readonly completedAt: Prisma.FieldRef<"SyncJob", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"SyncJob", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"SyncJob", 'DateTime'>
+  readonly externalAccountId: Prisma.FieldRef<"SyncJob", 'String'>
 }
     
 
@@ -1872,6 +2113,25 @@ export type SyncJobDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many SyncJobs to delete.
    */
   limit?: number
+}
+
+/**
+ * SyncJob.externalAccount
+ */
+export type SyncJob$externalAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExternalAccount
+   */
+  select?: Prisma.ExternalAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExternalAccount
+   */
+  omit?: Prisma.ExternalAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExternalAccountInclude<ExtArgs> | null
+  where?: Prisma.ExternalAccountWhereInput
 }
 
 /**

@@ -59,7 +59,13 @@ export const ModelName = {
   PasswordResetToken: 'PasswordResetToken',
   UsernameClaim: 'UsernameClaim',
   AuditLog: 'AuditLog',
-  SyncJob: 'SyncJob'
+  SyncJob: 'SyncJob',
+  OAuthState: 'OAuthState',
+  ExternalAccount: 'ExternalAccount',
+  SyncCursor: 'SyncCursor',
+  EvidenceSource: 'EvidenceSource',
+  EvidenceItem: 'EvidenceItem',
+  EvidenceVerification: 'EvidenceVerification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -221,10 +227,135 @@ export const SyncJobScalarFieldEnum = {
   lastErrorMessage: 'lastErrorMessage',
   completedAt: 'completedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  externalAccountId: 'externalAccountId'
 } as const
 
 export type SyncJobScalarFieldEnum = (typeof SyncJobScalarFieldEnum)[keyof typeof SyncJobScalarFieldEnum]
+
+
+export const OAuthStateScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  stateHash: 'stateHash',
+  nonceHash: 'nonceHash',
+  redirectPath: 'redirectPath',
+  expiresAt: 'expiresAt',
+  consumedAt: 'consumedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type OAuthStateScalarFieldEnum = (typeof OAuthStateScalarFieldEnum)[keyof typeof OAuthStateScalarFieldEnum]
+
+
+export const ExternalAccountScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  providerUserId: 'providerUserId',
+  providerUsername: 'providerUsername',
+  profileUrl: 'profileUrl',
+  avatarUrl: 'avatarUrl',
+  scopes: 'scopes',
+  connectionStatus: 'connectionStatus',
+  syncStatus: 'syncStatus',
+  encryptedAccessToken: 'encryptedAccessToken',
+  tokenIv: 'tokenIv',
+  tokenAuthTag: 'tokenAuthTag',
+  encryptionKeyVersion: 'encryptionKeyVersion',
+  consecutiveSyncFailures: 'consecutiveSyncFailures',
+  connectedAt: 'connectedAt',
+  disconnectedAt: 'disconnectedAt',
+  lastSyncedAt: 'lastSyncedAt',
+  lastSyncAttemptAt: 'lastSyncAttemptAt',
+  lastSyncErrorCode: 'lastSyncErrorCode',
+  lastSyncErrorMessage: 'lastSyncErrorMessage',
+  lastSyncErrorAt: 'lastSyncErrorAt',
+  nextRetryAt: 'nextRetryAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExternalAccountScalarFieldEnum = (typeof ExternalAccountScalarFieldEnum)[keyof typeof ExternalAccountScalarFieldEnum]
+
+
+export const SyncCursorScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  externalAccountId: 'externalAccountId',
+  resourceType: 'resourceType',
+  etag: 'etag',
+  lastModifiedHeader: 'lastModifiedHeader',
+  nextPage: 'nextPage',
+  nextCursorToken: 'nextCursorToken',
+  watermarkAt: 'watermarkAt',
+  inProgressWatermarkAt: 'inProgressWatermarkAt',
+  lastJobId: 'lastJobId',
+  checkpointJson: 'checkpointJson',
+  checkpointSchemaVersion: 'checkpointSchemaVersion',
+  lastSyncedAt: 'lastSyncedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SyncCursorScalarFieldEnum = (typeof SyncCursorScalarFieldEnum)[keyof typeof SyncCursorScalarFieldEnum]
+
+
+export const EvidenceSourceScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  category: 'category',
+  provider: 'provider',
+  displayName: 'displayName',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EvidenceSourceScalarFieldEnum = (typeof EvidenceSourceScalarFieldEnum)[keyof typeof EvidenceSourceScalarFieldEnum]
+
+
+export const EvidenceItemScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  evidenceSourceId: 'evidenceSourceId',
+  externalAccountId: 'externalAccountId',
+  evidenceType: 'evidenceType',
+  category: 'category',
+  externalRef: 'externalRef',
+  title: 'title',
+  summary: 'summary',
+  sourceUrl: 'sourceUrl',
+  contentHash: 'contentHash',
+  occurredAt: 'occurredAt',
+  metadataJson: 'metadataJson',
+  metadataSchemaVersion: 'metadataSchemaVersion',
+  verificationStatus: 'verificationStatus',
+  eligibilityStatus: 'eligibilityStatus',
+  isEligibleForScoring: 'isEligibleForScoring',
+  ineligibilityReason: 'ineligibilityReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EvidenceItemScalarFieldEnum = (typeof EvidenceItemScalarFieldEnum)[keyof typeof EvidenceItemScalarFieldEnum]
+
+
+export const EvidenceVerificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  evidenceItemId: 'evidenceItemId',
+  status: 'status',
+  verificationMethod: 'verificationMethod',
+  verifierRef: 'verifierRef',
+  detailsJson: 'detailsJson',
+  detailsSchemaVersion: 'detailsSchemaVersion',
+  checkedAt: 'checkedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type EvidenceVerificationScalarFieldEnum = (typeof EvidenceVerificationScalarFieldEnum)[keyof typeof EvidenceVerificationScalarFieldEnum]
 
 
 export const SortOrder = {

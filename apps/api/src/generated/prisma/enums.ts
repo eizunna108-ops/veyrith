@@ -80,3 +80,85 @@ export const SyncJobStatus = {
 } as const
 
 export type SyncJobStatus = (typeof SyncJobStatus)[keyof typeof SyncJobStatus]
+
+
+export const ExternalProvider = {
+  GITHUB: 'GITHUB'
+} as const
+
+export type ExternalProvider = (typeof ExternalProvider)[keyof typeof ExternalProvider]
+
+
+export const ExternalAccountConnectionStatus = {
+  CONNECTED: 'CONNECTED',
+  DISCONNECTED: 'DISCONNECTED',
+  REVOKED: 'REVOKED'
+} as const
+
+export type ExternalAccountConnectionStatus = (typeof ExternalAccountConnectionStatus)[keyof typeof ExternalAccountConnectionStatus]
+
+
+export const ExternalAccountSyncStatus = {
+  IDLE: 'IDLE',
+  QUEUED: 'QUEUED',
+  SYNCING: 'SYNCING',
+  SUCCEEDED: 'SUCCEEDED',
+  PARTIAL: 'PARTIAL',
+  FAILED_TEMPORARY: 'FAILED_TEMPORARY',
+  FAILED_PERMANENT: 'FAILED_PERMANENT'
+} as const
+
+export type ExternalAccountSyncStatus = (typeof ExternalAccountSyncStatus)[keyof typeof ExternalAccountSyncStatus]
+
+
+export const SyncCursorResourceType = {
+  GITHUB_USER_PROFILE: 'GITHUB_USER_PROFILE',
+  GITHUB_REPOS: 'GITHUB_REPOS',
+  GITHUB_MERGED_PRS: 'GITHUB_MERGED_PRS',
+  GITHUB_ISSUES: 'GITHUB_ISSUES'
+} as const
+
+export type SyncCursorResourceType = (typeof SyncCursorResourceType)[keyof typeof SyncCursorResourceType]
+
+
+export const EvidenceCategory = {
+  DEVELOPMENT: 'DEVELOPMENT',
+  TECHNICAL_ACHIEVEMENT: 'TECHNICAL_ACHIEVEMENT',
+  CREDENTIAL: 'CREDENTIAL',
+  ONCHAIN: 'ONCHAIN',
+  COMMUNITY: 'COMMUNITY',
+  ENDORSEMENT: 'ENDORSEMENT'
+} as const
+
+export type EvidenceCategory = (typeof EvidenceCategory)[keyof typeof EvidenceCategory]
+
+
+export const EvidenceType = {
+  GITHUB_REPOSITORY: 'GITHUB_REPOSITORY',
+  GITHUB_MERGED_PR: 'GITHUB_MERGED_PR',
+  GITHUB_ISSUE_CONTRIBUTION: 'GITHUB_ISSUE_CONTRIBUTION',
+  GITHUB_REPO_MAINTENANCE: 'GITHUB_REPO_MAINTENANCE'
+} as const
+
+export type EvidenceType = (typeof EvidenceType)[keyof typeof EvidenceType]
+
+
+export const EvidenceVerificationStatus = {
+  SELF_SUBMITTED: 'SELF_SUBMITTED',
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED',
+  EXPIRED: 'EXPIRED',
+  REVOKED: 'REVOKED'
+} as const
+
+export type EvidenceVerificationStatus = (typeof EvidenceVerificationStatus)[keyof typeof EvidenceVerificationStatus]
+
+
+export const EvidenceEligibilityStatus = {
+  UNASSESSED: 'UNASSESSED',
+  ELIGIBLE: 'ELIGIBLE',
+  INELIGIBLE: 'INELIGIBLE'
+} as const
+
+export type EvidenceEligibilityStatus = (typeof EvidenceEligibilityStatus)[keyof typeof EvidenceEligibilityStatus]

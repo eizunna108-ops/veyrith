@@ -62,3 +62,33 @@ export type AuditLog = Prisma.AuditLogModel
  * 
  */
 export type SyncJob = Prisma.SyncJobModel
+/**
+ * Model OAuthState
+ * 
+ */
+export type OAuthState = Prisma.OAuthStateModel
+/**
+ * Model ExternalAccount
+ * 
+ */
+export type ExternalAccount = Prisma.ExternalAccountModel
+/**
+ * Model SyncCursor
+ * 
+ */
+export type SyncCursor = Prisma.SyncCursorModel
+/**
+ * Model EvidenceSource
+ * 
+ */
+export type EvidenceSource = Prisma.EvidenceSourceModel
+/**
+ * Model EvidenceItem
+ * 
+ */
+export type EvidenceItem = Prisma.EvidenceItemModel
+/**
+ * Model EvidenceVerification
+ * 
+ */
+export type EvidenceVerification = Prisma.EvidenceVerificationModel

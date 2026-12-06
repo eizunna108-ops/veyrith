@@ -76,6 +76,11 @@ model User {
   syncJobs                SyncJob[]
   auditLogsActed          AuditLog[]               @relation("AuditActor")
   auditLogsSubject        AuditLog[]               @relation("AuditSubject")
+  oauthStates             OAuthState[]
+  externalAccounts        ExternalAccount[]
+  syncCursors             SyncCursor[]
+  evidenceItems           EvidenceItem[]
+  evidenceVerifications   EvidenceVerification[]
 
   @@map("users")
 }
@@ -201,28 +206,233 @@ model AuditLog {
 }
 
 model SyncJob {
-  id                   String        @id @default(uuid()) @db.Uuid
-  userId               String        @map("user_id") @db.VarChar(30)
-  jobType              SyncJobType   @map("job_type")
-  targetType           String        @map("target_type") @db.VarChar(40)
-  targetId             String        @map("target_id") @db.VarChar(100)
-  status               SyncJobStatus @default(PENDING)
-  idempotencyKey       String?       @map("idempotency_key") @db.VarChar(128)
-  payloadJson          Json          @default("{\"schemaVersion\":1}") @map("payload_json") @db.JsonB
-  payloadSchemaVersion Int           @default(1) @map("payload_schema_version")
-  attempts             Int           @default(0)
-  maxAttempts          Int           @default(3) @map("max_attempts")
-  runAfter             DateTime      @default(now()) @map("run_after") @db.Timestamptz(6)
-  lockedAt             DateTime?     @map("locked_at") @db.Timestamptz(6)
-  lockedBy             String?       @map("locked_by") @db.VarChar(100)
-  lastErrorCode        String?       @map("last_error_code") @db.VarChar(80)
-  lastErrorMessage     String?       @map("last_error_message") @db.VarChar(500)
-  completedAt          DateTime?     @map("completed_at") @db.Timestamptz(6)
-  createdAt            DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt            DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
-  user                 User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  id                   String           @id @default(uuid()) @db.Uuid
+  userId               String           @map("user_id") @db.VarChar(30)
+  jobType              SyncJobType      @map("job_type")
+  targetType           String           @map("target_type") @db.VarChar(40)
+  targetId             String           @map("target_id") @db.VarChar(100)
+  status               SyncJobStatus    @default(PENDING)
+  idempotencyKey       String?          @map("idempotency_key") @db.VarChar(128)
+  payloadJson          Json             @default("{\"schemaVersion\":1}") @map("payload_json") @db.JsonB
+  payloadSchemaVersion Int              @default(1) @map("payload_schema_version")
+  attempts             Int              @default(0)
+  maxAttempts          Int              @default(3) @map("max_attempts")
+  runAfter             DateTime         @default(now()) @map("run_after") @db.Timestamptz(6)
+  lockedAt             DateTime?        @map("locked_at") @db.Timestamptz(6)
+  lockedBy             String?          @map("locked_by") @db.VarChar(100)
+  lastErrorCode        String?          @map("last_error_code") @db.VarChar(80)
+  lastErrorMessage     String?          @map("last_error_message") @db.VarChar(500)
+  completedAt          DateTime?        @map("completed_at") @db.Timestamptz(6)
+  createdAt            DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+  externalAccountId    String?          @map("external_account_id") @db.Uuid
+  externalAccount      ExternalAccount? @relation(fields: [externalAccountId, userId], references: [id, userId], onDelete: Restrict)
+  user                 User             @relation(fields: [userId], references: [id], onDelete: Restrict)
 
+  @@index([externalAccountId])
   @@index([status, runAfter])
   @@index([userId, jobType, createdAt])
   @@map("sync_jobs")
+}
+
+enum ExternalProvider {
+  GITHUB
+}
+
+enum ExternalAccountConnectionStatus {
+  CONNECTED
+  DISCONNECTED
+  REVOKED
+}
+
+enum ExternalAccountSyncStatus {
+  IDLE
+  QUEUED
+  SYNCING
+  SUCCEEDED
+  PARTIAL
+  FAILED_TEMPORARY
+  FAILED_PERMANENT
+}
+
+enum SyncCursorResourceType {
+  GITHUB_USER_PROFILE
+  GITHUB_REPOS
+  GITHUB_MERGED_PRS
+  GITHUB_ISSUES
+}
+
+enum EvidenceCategory {
+  DEVELOPMENT
+  TECHNICAL_ACHIEVEMENT
+  CREDENTIAL
+  ONCHAIN
+  COMMUNITY
+  ENDORSEMENT
+}
+
+enum EvidenceType {
+  GITHUB_REPOSITORY
+  GITHUB_MERGED_PR
+  GITHUB_ISSUE_CONTRIBUTION
+  GITHUB_REPO_MAINTENANCE
+}
+
+enum EvidenceVerificationStatus {
+  SELF_SUBMITTED
+  PENDING
+  VERIFIED
+  REJECTED
+  EXPIRED
+  REVOKED
+}
+
+enum EvidenceEligibilityStatus {
+  UNASSESSED
+  ELIGIBLE
+  INELIGIBLE
+}
+
+model OAuthState {
+  id           String           @id @default(uuid()) @db.Uuid
+  userId       String           @map("user_id") @db.VarChar(30)
+  provider     ExternalProvider
+  stateHash    String           @unique @map("state_hash") @db.Char(64)
+  nonceHash    String           @map("nonce_hash") @db.Char(64)
+  redirectPath String           @default("/integrations") @map("redirect_path") @db.VarChar(120)
+  expiresAt    DateTime         @map("expires_at") @db.Timestamptz(6)
+  consumedAt   DateTime?        @map("consumed_at") @db.Timestamptz(6)
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  user         User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, provider, expiresAt])
+  @@map("oauth_states")
+}
+
+model ExternalAccount {
+  id                      String                          @id @default(uuid()) @db.Uuid
+  userId                  String                          @map("user_id") @db.VarChar(30)
+  provider                ExternalProvider
+  providerUserId          String                          @map("provider_user_id") @db.VarChar(64)
+  providerUsername        String                          @map("provider_username") @db.VarChar(100)
+  profileUrl              String?                         @map("profile_url") @db.VarChar(512)
+  avatarUrl               String?                         @map("avatar_url") @db.VarChar(512)
+  scopes                  String[]                        @default([])
+  connectionStatus        ExternalAccountConnectionStatus @default(CONNECTED) @map("connection_status")
+  syncStatus              ExternalAccountSyncStatus       @default(IDLE) @map("sync_status")
+  encryptedAccessToken    String?                         @map("encrypted_access_token") @db.Text
+  tokenIv                 String?                         @map("token_iv") @db.VarChar(32)
+  tokenAuthTag            String?                         @map("token_auth_tag") @db.VarChar(32)
+  encryptionKeyVersion    Int?                            @map("encryption_key_version")
+  consecutiveSyncFailures Int                             @default(0) @map("consecutive_sync_failures")
+  connectedAt             DateTime                        @default(now()) @map("connected_at") @db.Timestamptz(6)
+  disconnectedAt          DateTime?                       @map("disconnected_at") @db.Timestamptz(6)
+  lastSyncedAt            DateTime?                       @map("last_synced_at") @db.Timestamptz(6)
+  lastSyncAttemptAt       DateTime?                       @map("last_sync_attempt_at") @db.Timestamptz(6)
+  lastSyncErrorCode       String?                         @map("last_sync_error_code") @db.VarChar(80)
+  lastSyncErrorMessage    String?                         @map("last_sync_error_message") @db.VarChar(500)
+  lastSyncErrorAt         DateTime?                       @map("last_sync_error_at") @db.Timestamptz(6)
+  nextRetryAt             DateTime?                       @map("next_retry_at") @db.Timestamptz(6)
+  createdAt               DateTime                        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime                        @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user                    User                            @relation(fields: [userId], references: [id], onDelete: Restrict)
+  syncCursors             SyncCursor[]
+  evidenceItems           EvidenceItem[]
+  syncJobs                SyncJob[]
+
+  @@unique([id, userId])
+  @@index([userId, provider, connectionStatus])
+  @@index([provider, providerUserId])
+  @@map("external_accounts")
+}
+
+model SyncCursor {
+  id                      String                 @id @default(uuid()) @db.Uuid
+  userId                  String                 @map("user_id") @db.VarChar(30)
+  externalAccountId       String                 @map("external_account_id") @db.Uuid
+  resourceType            SyncCursorResourceType @map("resource_type")
+  etag                    String?                @db.VarChar(255)
+  lastModifiedHeader      String?                @map("last_modified_header") @db.VarChar(128)
+  nextPage                Int?                   @map("next_page")
+  nextCursorToken         String?                @map("next_cursor_token") @db.Text
+  watermarkAt             DateTime?              @map("watermark_at") @db.Timestamptz(6)
+  inProgressWatermarkAt   DateTime?              @map("in_progress_watermark_at") @db.Timestamptz(6)
+  lastJobId               String?                @map("last_job_id") @db.Uuid
+  checkpointJson          Json                   @default("{\"schemaVersion\":1}") @map("checkpoint_json") @db.JsonB
+  checkpointSchemaVersion Int                    @default(1) @map("checkpoint_schema_version")
+  lastSyncedAt            DateTime?              @map("last_synced_at") @db.Timestamptz(6)
+  createdAt               DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user                    User                   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  externalAccount         ExternalAccount        @relation(fields: [externalAccountId, userId], references: [id, userId], onDelete: Restrict)
+
+  @@unique([externalAccountId, resourceType])
+  @@index([userId, externalAccountId])
+  @@map("sync_cursors")
+}
+
+model EvidenceSource {
+  id            String           @id @default(uuid()) @db.Uuid
+  code          String           @unique @db.VarChar(64)
+  category      EvidenceCategory
+  provider      String           @db.VarChar(40)
+  displayName   String           @map("display_name") @db.VarChar(120)
+  isActive      Boolean          @default(true) @map("is_active")
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+  evidenceItems EvidenceItem[]
+
+  @@map("evidence_sources")
+}
+
+model EvidenceItem {
+  id                    String                     @id @default(uuid()) @db.Uuid
+  userId                String                     @map("user_id") @db.VarChar(30)
+  evidenceSourceId      String                     @map("evidence_source_id") @db.Uuid
+  externalAccountId     String?                    @map("external_account_id") @db.Uuid
+  evidenceType          EvidenceType               @map("evidence_type")
+  category              EvidenceCategory
+  externalRef           String?                    @map("external_ref") @db.VarChar(200)
+  title                 String                     @db.VarChar(300)
+  summary               String?                    @db.VarChar(1000)
+  sourceUrl             String?                    @map("source_url") @db.VarChar(512)
+  contentHash           String                     @map("content_hash") @db.Char(64)
+  occurredAt            DateTime                   @map("occurred_at") @db.Timestamptz(6)
+  metadataJson          Json                       @default("{\"schemaVersion\":1}") @map("metadata_json") @db.JsonB
+  metadataSchemaVersion Int                        @default(1) @map("metadata_schema_version")
+  verificationStatus    EvidenceVerificationStatus @default(PENDING) @map("verification_status")
+  eligibilityStatus     EvidenceEligibilityStatus  @default(UNASSESSED) @map("eligibility_status")
+  isEligibleForScoring  Boolean                    @default(false) @map("is_eligible_for_scoring")
+  ineligibilityReason   String?                    @map("ineligibility_reason") @db.VarChar(200)
+  createdAt             DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime                   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user                  User                       @relation(fields: [userId], references: [id], onDelete: Restrict)
+  evidenceSource        EvidenceSource             @relation(fields: [evidenceSourceId], references: [id], onDelete: Restrict)
+  externalAccount       ExternalAccount?           @relation(fields: [externalAccountId, userId], references: [id, userId], onDelete: Restrict)
+  verifications         EvidenceVerification[]
+
+  @@unique([id, userId])
+  @@index([userId, category, verificationStatus])
+  @@index([userId, isEligibleForScoring])
+  @@index([externalAccountId])
+  @@map("evidence_items")
+}
+
+model EvidenceVerification {
+  id                   String                     @id @default(uuid()) @db.Uuid
+  userId               String                     @map("user_id") @db.VarChar(30)
+  evidenceItemId       String                     @map("evidence_item_id") @db.Uuid
+  status               EvidenceVerificationStatus
+  verificationMethod   String                     @map("verification_method") @db.VarChar(80)
+  verifierRef          String?                    @map("verifier_ref") @db.VarChar(120)
+  detailsJson          Json                       @default("{\"schemaVersion\":1}") @map("details_json") @db.JsonB
+  detailsSchemaVersion Int                        @default(1) @map("details_schema_version")
+  checkedAt            DateTime                   @default(now()) @map("checked_at") @db.Timestamptz(6)
+  createdAt            DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  user                 User                       @relation(fields: [userId], references: [id], onDelete: Restrict)
+  evidenceItem         EvidenceItem               @relation(fields: [evidenceItemId, userId], references: [id, userId], onDelete: Restrict)
+
+  @@index([evidenceItemId, checkedAt])
+  @@index([userId, status])
+  @@map("evidence_verifications")
 }

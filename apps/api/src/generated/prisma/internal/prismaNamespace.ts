@@ -405,7 +405,13 @@ export const ModelName = {
   PasswordResetToken: 'PasswordResetToken',
   UsernameClaim: 'UsernameClaim',
   AuditLog: 'AuditLog',
-  SyncJob: 'SyncJob'
+  SyncJob: 'SyncJob',
+  OAuthState: 'OAuthState',
+  ExternalAccount: 'ExternalAccount',
+  SyncCursor: 'SyncCursor',
+  EvidenceSource: 'EvidenceSource',
+  EvidenceItem: 'EvidenceItem',
+  EvidenceVerification: 'EvidenceVerification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -421,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "profile" | "authMethod" | "session" | "emailVerificationToken" | "passwordResetToken" | "usernameClaim" | "auditLog" | "syncJob"
+    modelProps: "user" | "profile" | "authMethod" | "session" | "emailVerificationToken" | "passwordResetToken" | "usernameClaim" | "auditLog" | "syncJob" | "oAuthState" | "externalAccount" | "syncCursor" | "evidenceSource" | "evidenceItem" | "evidenceVerification"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1091,6 +1097,450 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    OAuthState: {
+      payload: Prisma.$OAuthStatePayload<ExtArgs>
+      fields: Prisma.OAuthStateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OAuthStateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthStatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OAuthStateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthStatePayload>
+        }
+        findFirst: {
+          args: Prisma.OAuthStateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthStatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OAuthStateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthStatePayload>
+        }
+        findMany: {
+          args: Prisma.OAuthStateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthStatePayload>[]
+        }
+        create: {
+          args: Prisma.OAuthStateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthStatePayload>
+        }
+        createMany: {
+          args: Prisma.OAuthStateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OAuthStateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthStatePayload>[]
+        }
+        delete: {
+          args: Prisma.OAuthStateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthStatePayload>
+        }
+        update: {
+          args: Prisma.OAuthStateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthStatePayload>
+        }
+        deleteMany: {
+          args: Prisma.OAuthStateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OAuthStateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OAuthStateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthStatePayload>[]
+        }
+        upsert: {
+          args: Prisma.OAuthStateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OAuthStatePayload>
+        }
+        aggregate: {
+          args: Prisma.OAuthStateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOAuthState>
+        }
+        groupBy: {
+          args: Prisma.OAuthStateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OAuthStateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OAuthStateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OAuthStateCountAggregateOutputType> | number
+        }
+      }
+    }
+    ExternalAccount: {
+      payload: Prisma.$ExternalAccountPayload<ExtArgs>
+      fields: Prisma.ExternalAccountFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExternalAccountFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExternalAccountPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExternalAccountFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExternalAccountPayload>
+        }
+        findFirst: {
+          args: Prisma.ExternalAccountFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExternalAccountPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExternalAccountFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExternalAccountPayload>
+        }
+        findMany: {
+          args: Prisma.ExternalAccountFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExternalAccountPayload>[]
+        }
+        create: {
+          args: Prisma.ExternalAccountCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExternalAccountPayload>
+        }
+        createMany: {
+          args: Prisma.ExternalAccountCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExternalAccountCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExternalAccountPayload>[]
+        }
+        delete: {
+          args: Prisma.ExternalAccountDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExternalAccountPayload>
+        }
+        update: {
+          args: Prisma.ExternalAccountUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExternalAccountPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExternalAccountDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExternalAccountUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExternalAccountUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExternalAccountPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExternalAccountUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExternalAccountPayload>
+        }
+        aggregate: {
+          args: Prisma.ExternalAccountAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExternalAccount>
+        }
+        groupBy: {
+          args: Prisma.ExternalAccountGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExternalAccountGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExternalAccountCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExternalAccountCountAggregateOutputType> | number
+        }
+      }
+    }
+    SyncCursor: {
+      payload: Prisma.$SyncCursorPayload<ExtArgs>
+      fields: Prisma.SyncCursorFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SyncCursorFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SyncCursorPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SyncCursorFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SyncCursorPayload>
+        }
+        findFirst: {
+          args: Prisma.SyncCursorFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SyncCursorPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SyncCursorFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SyncCursorPayload>
+        }
+        findMany: {
+          args: Prisma.SyncCursorFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SyncCursorPayload>[]
+        }
+        create: {
+          args: Prisma.SyncCursorCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SyncCursorPayload>
+        }
+        createMany: {
+          args: Prisma.SyncCursorCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SyncCursorCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SyncCursorPayload>[]
+        }
+        delete: {
+          args: Prisma.SyncCursorDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SyncCursorPayload>
+        }
+        update: {
+          args: Prisma.SyncCursorUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SyncCursorPayload>
+        }
+        deleteMany: {
+          args: Prisma.SyncCursorDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SyncCursorUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SyncCursorUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SyncCursorPayload>[]
+        }
+        upsert: {
+          args: Prisma.SyncCursorUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SyncCursorPayload>
+        }
+        aggregate: {
+          args: Prisma.SyncCursorAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSyncCursor>
+        }
+        groupBy: {
+          args: Prisma.SyncCursorGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SyncCursorGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SyncCursorCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SyncCursorCountAggregateOutputType> | number
+        }
+      }
+    }
+    EvidenceSource: {
+      payload: Prisma.$EvidenceSourcePayload<ExtArgs>
+      fields: Prisma.EvidenceSourceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EvidenceSourceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceSourcePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EvidenceSourceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceSourcePayload>
+        }
+        findFirst: {
+          args: Prisma.EvidenceSourceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceSourcePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EvidenceSourceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceSourcePayload>
+        }
+        findMany: {
+          args: Prisma.EvidenceSourceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceSourcePayload>[]
+        }
+        create: {
+          args: Prisma.EvidenceSourceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceSourcePayload>
+        }
+        createMany: {
+          args: Prisma.EvidenceSourceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EvidenceSourceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceSourcePayload>[]
+        }
+        delete: {
+          args: Prisma.EvidenceSourceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceSourcePayload>
+        }
+        update: {
+          args: Prisma.EvidenceSourceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceSourcePayload>
+        }
+        deleteMany: {
+          args: Prisma.EvidenceSourceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EvidenceSourceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EvidenceSourceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceSourcePayload>[]
+        }
+        upsert: {
+          args: Prisma.EvidenceSourceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceSourcePayload>
+        }
+        aggregate: {
+          args: Prisma.EvidenceSourceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEvidenceSource>
+        }
+        groupBy: {
+          args: Prisma.EvidenceSourceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EvidenceSourceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EvidenceSourceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EvidenceSourceCountAggregateOutputType> | number
+        }
+      }
+    }
+    EvidenceItem: {
+      payload: Prisma.$EvidenceItemPayload<ExtArgs>
+      fields: Prisma.EvidenceItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EvidenceItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EvidenceItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceItemPayload>
+        }
+        findFirst: {
+          args: Prisma.EvidenceItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EvidenceItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceItemPayload>
+        }
+        findMany: {
+          args: Prisma.EvidenceItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceItemPayload>[]
+        }
+        create: {
+          args: Prisma.EvidenceItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceItemPayload>
+        }
+        createMany: {
+          args: Prisma.EvidenceItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EvidenceItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceItemPayload>[]
+        }
+        delete: {
+          args: Prisma.EvidenceItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceItemPayload>
+        }
+        update: {
+          args: Prisma.EvidenceItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.EvidenceItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EvidenceItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EvidenceItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.EvidenceItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceItemPayload>
+        }
+        aggregate: {
+          args: Prisma.EvidenceItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEvidenceItem>
+        }
+        groupBy: {
+          args: Prisma.EvidenceItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EvidenceItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EvidenceItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EvidenceItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    EvidenceVerification: {
+      payload: Prisma.$EvidenceVerificationPayload<ExtArgs>
+      fields: Prisma.EvidenceVerificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EvidenceVerificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceVerificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EvidenceVerificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceVerificationPayload>
+        }
+        findFirst: {
+          args: Prisma.EvidenceVerificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceVerificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EvidenceVerificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceVerificationPayload>
+        }
+        findMany: {
+          args: Prisma.EvidenceVerificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceVerificationPayload>[]
+        }
+        create: {
+          args: Prisma.EvidenceVerificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceVerificationPayload>
+        }
+        createMany: {
+          args: Prisma.EvidenceVerificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EvidenceVerificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceVerificationPayload>[]
+        }
+        delete: {
+          args: Prisma.EvidenceVerificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceVerificationPayload>
+        }
+        update: {
+          args: Prisma.EvidenceVerificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceVerificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.EvidenceVerificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EvidenceVerificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EvidenceVerificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceVerificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.EvidenceVerificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EvidenceVerificationPayload>
+        }
+        aggregate: {
+          args: Prisma.EvidenceVerificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEvidenceVerification>
+        }
+        groupBy: {
+          args: Prisma.EvidenceVerificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EvidenceVerificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EvidenceVerificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EvidenceVerificationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1273,10 +1723,135 @@ export const SyncJobScalarFieldEnum = {
   lastErrorMessage: 'lastErrorMessage',
   completedAt: 'completedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  externalAccountId: 'externalAccountId'
 } as const
 
 export type SyncJobScalarFieldEnum = (typeof SyncJobScalarFieldEnum)[keyof typeof SyncJobScalarFieldEnum]
+
+
+export const OAuthStateScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  stateHash: 'stateHash',
+  nonceHash: 'nonceHash',
+  redirectPath: 'redirectPath',
+  expiresAt: 'expiresAt',
+  consumedAt: 'consumedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type OAuthStateScalarFieldEnum = (typeof OAuthStateScalarFieldEnum)[keyof typeof OAuthStateScalarFieldEnum]
+
+
+export const ExternalAccountScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  providerUserId: 'providerUserId',
+  providerUsername: 'providerUsername',
+  profileUrl: 'profileUrl',
+  avatarUrl: 'avatarUrl',
+  scopes: 'scopes',
+  connectionStatus: 'connectionStatus',
+  syncStatus: 'syncStatus',
+  encryptedAccessToken: 'encryptedAccessToken',
+  tokenIv: 'tokenIv',
+  tokenAuthTag: 'tokenAuthTag',
+  encryptionKeyVersion: 'encryptionKeyVersion',
+  consecutiveSyncFailures: 'consecutiveSyncFailures',
+  connectedAt: 'connectedAt',
+  disconnectedAt: 'disconnectedAt',
+  lastSyncedAt: 'lastSyncedAt',
+  lastSyncAttemptAt: 'lastSyncAttemptAt',
+  lastSyncErrorCode: 'lastSyncErrorCode',
+  lastSyncErrorMessage: 'lastSyncErrorMessage',
+  lastSyncErrorAt: 'lastSyncErrorAt',
+  nextRetryAt: 'nextRetryAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExternalAccountScalarFieldEnum = (typeof ExternalAccountScalarFieldEnum)[keyof typeof ExternalAccountScalarFieldEnum]
+
+
+export const SyncCursorScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  externalAccountId: 'externalAccountId',
+  resourceType: 'resourceType',
+  etag: 'etag',
+  lastModifiedHeader: 'lastModifiedHeader',
+  nextPage: 'nextPage',
+  nextCursorToken: 'nextCursorToken',
+  watermarkAt: 'watermarkAt',
+  inProgressWatermarkAt: 'inProgressWatermarkAt',
+  lastJobId: 'lastJobId',
+  checkpointJson: 'checkpointJson',
+  checkpointSchemaVersion: 'checkpointSchemaVersion',
+  lastSyncedAt: 'lastSyncedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SyncCursorScalarFieldEnum = (typeof SyncCursorScalarFieldEnum)[keyof typeof SyncCursorScalarFieldEnum]
+
+
+export const EvidenceSourceScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  category: 'category',
+  provider: 'provider',
+  displayName: 'displayName',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EvidenceSourceScalarFieldEnum = (typeof EvidenceSourceScalarFieldEnum)[keyof typeof EvidenceSourceScalarFieldEnum]
+
+
+export const EvidenceItemScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  evidenceSourceId: 'evidenceSourceId',
+  externalAccountId: 'externalAccountId',
+  evidenceType: 'evidenceType',
+  category: 'category',
+  externalRef: 'externalRef',
+  title: 'title',
+  summary: 'summary',
+  sourceUrl: 'sourceUrl',
+  contentHash: 'contentHash',
+  occurredAt: 'occurredAt',
+  metadataJson: 'metadataJson',
+  metadataSchemaVersion: 'metadataSchemaVersion',
+  verificationStatus: 'verificationStatus',
+  eligibilityStatus: 'eligibilityStatus',
+  isEligibleForScoring: 'isEligibleForScoring',
+  ineligibilityReason: 'ineligibilityReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EvidenceItemScalarFieldEnum = (typeof EvidenceItemScalarFieldEnum)[keyof typeof EvidenceItemScalarFieldEnum]
+
+
+export const EvidenceVerificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  evidenceItemId: 'evidenceItemId',
+  status: 'status',
+  verificationMethod: 'verificationMethod',
+  verifierRef: 'verifierRef',
+  detailsJson: 'detailsJson',
+  detailsSchemaVersion: 'detailsSchemaVersion',
+  checkedAt: 'checkedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type EvidenceVerificationScalarFieldEnum = (typeof EvidenceVerificationScalarFieldEnum)[keyof typeof EvidenceVerificationScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1494,6 +2069,125 @@ export type ListEnumSyncJobStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'ExternalProvider'
+ */
+export type EnumExternalProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExternalProvider'>
+    
+
+
+/**
+ * Reference to a field of type 'ExternalProvider[]'
+ */
+export type ListEnumExternalProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExternalProvider[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ExternalAccountConnectionStatus'
+ */
+export type EnumExternalAccountConnectionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExternalAccountConnectionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ExternalAccountConnectionStatus[]'
+ */
+export type ListEnumExternalAccountConnectionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExternalAccountConnectionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ExternalAccountSyncStatus'
+ */
+export type EnumExternalAccountSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExternalAccountSyncStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ExternalAccountSyncStatus[]'
+ */
+export type ListEnumExternalAccountSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExternalAccountSyncStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SyncCursorResourceType'
+ */
+export type EnumSyncCursorResourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SyncCursorResourceType'>
+    
+
+
+/**
+ * Reference to a field of type 'SyncCursorResourceType[]'
+ */
+export type ListEnumSyncCursorResourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SyncCursorResourceType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EvidenceCategory'
+ */
+export type EnumEvidenceCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EvidenceCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'EvidenceCategory[]'
+ */
+export type ListEnumEvidenceCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EvidenceCategory[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'EvidenceType'
+ */
+export type EnumEvidenceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EvidenceType'>
+    
+
+
+/**
+ * Reference to a field of type 'EvidenceType[]'
+ */
+export type ListEnumEvidenceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EvidenceType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EvidenceVerificationStatus'
+ */
+export type EnumEvidenceVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EvidenceVerificationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'EvidenceVerificationStatus[]'
+ */
+export type ListEnumEvidenceVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EvidenceVerificationStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EvidenceEligibilityStatus'
+ */
+export type EnumEvidenceEligibilityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EvidenceEligibilityStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'EvidenceEligibilityStatus[]'
+ */
+export type ListEnumEvidenceEligibilityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EvidenceEligibilityStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -1666,6 +2360,12 @@ export type GlobalOmitConfig = {
   usernameClaim?: Prisma.UsernameClaimOmit
   auditLog?: Prisma.AuditLogOmit
   syncJob?: Prisma.SyncJobOmit
+  oAuthState?: Prisma.OAuthStateOmit
+  externalAccount?: Prisma.ExternalAccountOmit
+  syncCursor?: Prisma.SyncCursorOmit
+  evidenceSource?: Prisma.EvidenceSourceOmit
+  evidenceItem?: Prisma.EvidenceItemOmit
+  evidenceVerification?: Prisma.EvidenceVerificationOmit
 }
 
 /* Types for Logging */
