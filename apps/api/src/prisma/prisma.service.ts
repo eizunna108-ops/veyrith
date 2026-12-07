@@ -12,6 +12,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     const env = getEnv();
     const pool = new pg.Pool({
       connectionString: env.DATABASE_URL,
+      options: '-c TimeZone=UTC',
       connectionTimeoutMillis: 5000,
       idleTimeoutMillis: 30000,
       max: 10,

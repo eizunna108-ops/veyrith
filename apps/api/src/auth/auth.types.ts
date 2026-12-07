@@ -32,6 +32,7 @@ export interface HttpRequestLike {
 export interface HttpResponseLike {
   cookie(name: string, value: string, options: HttpCookieOptions): void;
   clearCookie(name: string, options: Omit<HttpCookieOptions, 'maxAge'>): void;
+  redirect(status: number, url: string): void;
 }
 
 export const CurrentAuth = createParamDecorator(
