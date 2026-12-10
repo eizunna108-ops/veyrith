@@ -17,6 +17,8 @@ import {
   type GitHubConnectionStatusResponseDto,
   type GitHubConnectQueryDto,
   type GitHubConnectUrlResponseDto,
+  type TriggerGitHubSyncRequestDto,
+  type TriggerGitHubSyncResponseDto,
 } from '@veyrith/shared';
 import { AuditService } from '../audit/audit.service.js';
 import {
@@ -590,5 +592,99 @@ export class GitHubIntegrationsService {
       );
     });
     return { disconnected: true, historicalEvidencePreserved: true };
+  }
+
+  async triggerSync(
+    userId: string,
+    dto: TriggerGitHubSyncRequestDto,
+    meta: RequestMeta,
+  ): Promise<TriggerGitHubSyncResponseDto> {
+    const env = getEnv();
+    const active = await this.prisma.externalAccount.findFirst({
+      where: { userId, provider: 'GITHUB', connectionStatus: 'CONNECTED' },
+    });
+    if (active === null)
+      throw new NotFoundException({
+        code: VeyrithErrorCode.NOT_FOUND,
+        message: 'No active GitHub connection found',
+      });
+    const idempotencyKey = `github_sync:${active.id}`;
+    const existingActive = await this.prisma.syncJob.findFirst({
+      where: { idempotencyKey, status: { in: ['PENDING', 'PROCESSING', 'RETRY_SCHEDULED'] } },
+      select: { id: true, status: true, createdAt: true },
+    });
+    if (existingActive !== null)
+      return {
+        jobId: existingActive.id,
+        status: existingActive.status,
+        deduplicated: true,
+        queuedAt: existingActive.createdAt.toISOString(),
+      };
+    try {
+      const created = await this.prisma.$transaction(async (tx) => {
+        if (dto.forceFullResync)
+          await tx.syncCursor.updateMany({
+            where: { externalAccountId: active.id, userId },
+            data: { etag: null, nextPage: null, watermarkAt: null, inProgressWatermarkAt: null },
+          });
+        const job = await tx.syncJob.create({
+          data: {
+            userId,
+            jobType: 'GITHUB_SYNC',
+            targetType: 'EXTERNAL_ACCOUNT',
+            targetId: active.id,
+            externalAccountId: active.id,
+            status: 'PENDING',
+            idempotencyKey,
+            payloadSchemaVersion: 1,
+            payloadJson: {
+              schemaVersion: 1,
+              trigger: 'MANUAL',
+              forceFullResync: dto.forceFullResync ?? false,
+            },
+          },
+        });
+        await tx.externalAccount.updateMany({
+          where: { id: active.id, connectionStatus: 'CONNECTED', syncStatus: { not: 'SYNCING' } },
+          data: { syncStatus: 'QUEUED' },
+        });
+        await this.audit.record(
+          {
+            actorUserId: userId,
+            subjectUserId: userId,
+            action: 'GITHUB_SYNC_QUEUED',
+            resourceType: 'EXTERNAL_ACCOUNT',
+            resourceId: active.id,
+            outcome: 'SUCCESS',
+            ipHash: hashIpAddress(meta.ip, env.AUTH_SESSION_SECRET),
+            userAgent: meta.userAgent?.slice(0, 512) ?? null,
+            metadata: { jobId: job.id, forceFullResync: dto.forceFullResync ?? false },
+          },
+          tx,
+        );
+        return job;
+      });
+      return {
+        jobId: created.id,
+        status: created.status,
+        deduplicated: false,
+        queuedAt: created.createdAt.toISOString(),
+      };
+    } catch (err: unknown) {
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
+        const raced = await this.prisma.syncJob.findFirst({
+          where: { idempotencyKey, status: { in: ['PENDING', 'PROCESSING', 'RETRY_SCHEDULED'] } },
+          select: { id: true, status: true, createdAt: true },
+        });
+        if (raced !== null)
+          return {
+            jobId: raced.id,
+            status: raced.status,
+            deduplicated: true,
+            queuedAt: raced.createdAt.toISOString(),
+          };
+      }
+      throw err;
+    }
   }
 }

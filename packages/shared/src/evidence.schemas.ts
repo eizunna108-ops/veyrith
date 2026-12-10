@@ -57,6 +57,13 @@ export const GitHubEvidenceMetadataV1Schema = z.object({
   primaryLanguage: z.string().max(80).nullable().optional(),
   sizeKb: z.number().int().nonnegative().optional(),
   stargazersCount: z.number().int().nonnegative().optional(),
+  isSelfMerged: z.boolean().optional(),
+  prState: z.string().max(30).optional(),
+  issueState: z.string().max(30).optional(),
+  additions: z.number().int().nonnegative().optional(),
+  deletions: z.number().int().nonnegative().optional(),
+  changedFiles: z.number().int().nonnegative().optional(),
+  commitsCount: z.number().int().nonnegative().optional(),
 });
 export type GitHubEvidenceMetadataV1 = z.infer<typeof GitHubEvidenceMetadataV1Schema>;
 

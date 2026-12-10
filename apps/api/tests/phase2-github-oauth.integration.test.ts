@@ -18,6 +18,7 @@ process.env.NODE_ENV = 'test';
 if (process.env.TEST_DATABASE_URL) process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
 process.env.GITHUB_CLIENT_ID = 'test-gh-client-id';
 process.env.GITHUB_CLIENT_SECRET = 'test-gh-client-secret';
+process.env.SYNC_WORKER_ENABLED = 'false';
 process.env.GITHUB_CALLBACK_URL = 'http://localhost:4000/api/v1/integrations/github/callback';
 
 function extractCookie(setCookie: string[] | string | undefined, name: string): string | null {

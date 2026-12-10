@@ -1,16 +1,23 @@
 import {
+  Body,
   Controller,
   Delete,
   Get,
   HttpCode,
   HttpStatus,
+  Post,
   Query,
   Req,
   Res,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiCookieAuth, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
-import { GitHubConnectQuerySchema, type GitHubConnectQueryDto } from '@veyrith/shared';
+import {
+  GitHubConnectQuerySchema,
+  TriggerGitHubSyncRequestSchema,
+  type GitHubConnectQueryDto,
+  type TriggerGitHubSyncRequestDto,
+} from '@veyrith/shared';
 import {
   CurrentAuth,
   SESSION_COOKIE_NAME,
@@ -78,6 +85,24 @@ export class GitHubIntegrationsController {
   @ApiOperation({ summary: 'Get sanitized GitHub connection status and latest sync job summary' })
   async getStatus(@CurrentAuth() auth: AuthenticatedRequestContext) {
     return this.github.getConnectionStatus(auth.userId);
+  }
+
+  @Post('sync')
+  @HttpCode(HttpStatus.ACCEPTED)
+  @UseGuards(SessionAuthGuard)
+  @ApiBearerAuth()
+  @ApiCookieAuth(SESSION_COOKIE_NAME)
+  @ApiOperation({ summary: 'Queue an idempotent GitHub DevProof synchronization job' })
+  async triggerSync(
+    @CurrentAuth() auth: AuthenticatedRequestContext,
+    @Body(new ZodValidationPipe(TriggerGitHubSyncRequestSchema)) body: TriggerGitHubSyncRequestDto,
+    @Req() req: HttpRequestLike,
+  ) {
+    return this.github.triggerSync(
+      auth.userId,
+      body ?? { forceFullResync: false },
+      extractMeta(req),
+    );
   }
 
   @Delete()
