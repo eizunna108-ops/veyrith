@@ -138,6 +138,26 @@ export default function DashboardPage() {
           Reputation Score Engine activate in Phases 2–5. Self-submitted profile data contributes 0
           verified reputation credit.
         </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <Link
+            href="/integrations"
+            className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-left hover:bg-emerald-500/20 transition-colors"
+          >
+            <p className="text-xs font-semibold text-emerald-400 mb-1">GitHub Integration</p>
+            <p className="text-xs text-slate-400">
+              Connect your GitHub account, run synchronizations, and manage your DevProof connection.
+            </p>
+          </Link>
+          <Link
+            href="/devproof"
+            className="rounded-lg border border-slate-700 bg-slate-900/40 p-3 text-left hover:border-slate-500 transition-colors"
+          >
+            <p className="text-xs font-semibold text-slate-200 mb-1">DevProof Evidence</p>
+            <p className="text-xs text-slate-400">
+              View your collected GitHub evidence, verification history, and scoring eligibility.
+            </p>
+          </Link>
+        </div>
       </section>
     </main>
   );

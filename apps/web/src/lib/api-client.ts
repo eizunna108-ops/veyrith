@@ -1,11 +1,20 @@
 import type {
   ClaimUsernameDto,
+  DisconnectGitHubResponseDto,
+  EvidenceDetailResponseDto,
   ForgotPasswordDto,
+  GitHubConnectionStatusResponseDto,
+  GitHubConnectQueryDto,
+  GitHubConnectUrlResponseDto,
+  ListEvidenceQueryDto,
+  ListEvidenceResponseDto,
   LoginDto,
   PrivateUserDto,
   PublicProfileDto,
   RegisterDto,
   ResetPasswordDto,
+  TriggerGitHubSyncRequestDto,
+  TriggerGitHubSyncResponseDto,
   UpdateProfileDto,
   VerifyEmailDto,
 } from '@veyrith/shared';
@@ -161,4 +170,64 @@ export async function fetchPublicProfile(username: string): Promise<PublicProfil
   if (res.ok === false)
     throw new ApiError(res.status, 'PUBLIC_FETCH_FAILED', 'Unable to load profile');
   return (await res.json()) as PublicProfileDto;
+}
+
+/* ========================================================================
+   GitHub DevProof Integration API
+   ======================================================================== */
+
+export async function getGitHubConnectionStatus(): Promise<GitHubConnectionStatusResponseDto> {
+  return apiRequest<GitHubConnectionStatusResponseDto>('/integrations/github', {
+    method: 'GET',
+  });
+}
+
+export async function connectGitHub(
+  query: Partial<GitHubConnectQueryDto> = {},
+): Promise<GitHubConnectUrlResponseDto> {
+  const params = new URLSearchParams();
+  if (query.mode) params.set('mode', query.mode);
+  if (query.redirectPath) params.set('redirectPath', query.redirectPath);
+  return apiRequest<GitHubConnectUrlResponseDto>(
+    `/integrations/github/connect?${params.toString()}`,
+    { method: 'GET' },
+  );
+}
+
+export async function triggerGitHubSync(
+  body: Partial<TriggerGitHubSyncRequestDto> = {},
+): Promise<TriggerGitHubSyncResponseDto> {
+  return apiRequest<TriggerGitHubSyncResponseDto>('/integrations/github/sync', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  }, { requiresCsrf: true });
+}
+
+export async function disconnectGitHub(): Promise<DisconnectGitHubResponseDto> {
+  return apiRequest<DisconnectGitHubResponseDto>('/integrations/github', {
+    method: 'DELETE',
+  }, { requiresCsrf: true });
+}
+
+/* ========================================================================
+   Evidence API
+   ======================================================================== */
+
+export async function listEvidence(query: Partial<ListEvidenceQueryDto> = {}): Promise<ListEvidenceResponseDto> {
+  const params = new URLSearchParams();
+  if (query.category) params.set('category', query.category);
+  if (query.evidenceType) params.set('evidenceType', query.evidenceType);
+  if (query.verificationStatus) params.set('verificationStatus', query.verificationStatus);
+  if (query.eligibilityStatus) params.set('eligibilityStatus', query.eligibilityStatus);
+  if (query.provider) params.set('provider', query.provider);
+  if (query.limit !== undefined) params.set('limit', String(query.limit));
+  if (query.cursor) params.set('cursor', query.cursor);
+  return apiRequest<ListEvidenceResponseDto>(`/evidence?${params.toString()}`, { method: 'GET' });
+}
+
+export async function getEvidenceDetail(id: string): Promise<EvidenceDetailResponseDto> {
+  return apiRequest<EvidenceDetailResponseDto>(
+    `/evidence/${encodeURIComponent(id)}`,
+    { method: 'GET' },
+  );
 }

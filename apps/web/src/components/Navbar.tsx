@@ -18,6 +18,12 @@ export function Navbar() {
           <Link href="/profile" className="hover:text-white">
             Profile
           </Link>
+          <Link href="/integrations" className="hover:text-white">
+            GitHub Integration
+          </Link>
+          <Link href="/devproof" className="hover:text-white">
+            DevProof
+          </Link>
           <Link href="/login" className="hover:text-white">
             Sign In
           </Link>
