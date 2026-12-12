@@ -1,7 +1,7 @@
 # Veyrith — AI Agent Handover Guide
 
-**Last Verified State:** December 9, 2026
-**Repository Root:** `~/veyrith` (Branch: `main`, HEAD: `2b4b413`)
+**Last Verified State:** December 12, 2026
+**Repository Root:** `~/veyrith` (Branch: `main`, latest handover baseline: `7a38d63`)
 **Latest Verified Work:** Phase 2, Milestone 2.4 (complete & committed at `2b4b413`)
 
 ## 1. Quick Orientation for the Incoming AI Agent
@@ -27,6 +27,7 @@ Recommended reading order before writing any code:
 ## 3. Exact Stopping Point & Immediate Next Task
 
 - **Committed through:** `2b4b413` (Milestone 2.4 — GitHub Sync Worker & Evidence Ingestion). All 11 test files (28/28 tests), build, typecheck, lint, and Prettier checks pass.
-- **Uncommitted in working tree:** Only `VEYRITH_HANDOVER/` documentation.
+- **Handover documentation:** All 12 Markdown files are committed in `7a38d63`.
+- **Working tree:** Clean at the time of this verification.
 - **Immediate Next Step:**
   1. Begin **Milestone 2.5 — DevProof Frontend** (`/integrations` and `/devproof` pages in `apps/web`).

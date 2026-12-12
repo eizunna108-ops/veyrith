@@ -1,5 +1,9 @@
 # Veyrith — Changelog
 
+## [7a38d63] — Project Handover Documentation
+### Added
+- Added 12 Markdown documentation files covering project architecture, database, APIs, development progress, technical decisions, known issues, and next steps.
+
 ## [2b4b413] — Milestone 2.4: GitHub Synchronization and Evidence Collection
 ### Added
 - `GitHubSyncClient` with public-only filtering, ETag `304 Not Modified`, and rate-limit / `Retry-After` handling.

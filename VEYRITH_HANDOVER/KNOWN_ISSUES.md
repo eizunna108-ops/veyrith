@@ -1,7 +1,9 @@
 # Veyrith — Known Issues, Limitations & Technical Debt
 
 ## 1. Current Repository State
-- **Milestone 2.4 Committed (`2b4b413`):** Tracked codebase is clean and verified (28/28 tests passing); only `VEYRITH_HANDOVER/` docs are untracked.
+- **Milestone 2.4 Committed (`2b4b413`):** Implementation is committed; the recorded test results are 28/28 passing.
+- **Repository HEAD:** `7a38d63` — handover documentation committed.
+- **Working tree:** Clean at the time of the December 12, 2026 verification.
 
 ## 2. Functional & Integration Gaps (Expected at Milestone 2.4)
 - **No Real GitHub OAuth Smoke Test Yet:** OAuth and sync tests use a local `node:http` mock server against real `veyrith_test` Postgres. Live end-to-end testing with a real GitHub OAuth App (`GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`) is pending.
